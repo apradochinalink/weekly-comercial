@@ -10,6 +10,7 @@
 :root{--cds-font-size-caption:.78rem;--cds-gap-sm:8px;--cds-gap-md:14px;--cds-gap-lg:22px;--cds-pad-lg:22px;--cds-pad-xl:34px}
 html,body{margin:0;background:#fff;color:#000315;font-family:Montserrat,system-ui,sans-serif}
 .dash-skeleton{opacity:.6}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -182,6 +183,62 @@ html,body{margin:0;background:#fff;color:#000315;font-family:Montserrat,system-u
 #dash-root .wk-ata.feito{border-left-color:var(--cl-linha);opacity:.7}
 #dash-root .wk-ata.feito .as{text-decoration:line-through}
 #dash-root .wk-note{font-size:var(--cds-font-size-caption);font-weight:600;color:var(--cl-mau);margin:0}
+/* ---- layout por seções recolhíveis, gráficos e detalhe ---- */
+#dash-root .wk-sec{background:var(--cl-painel);border:1px solid var(--cl-linha)}
+#dash-root .wk-sec>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;min-height:44px;font-family:var(--cl-display);font-weight:900;text-transform:uppercase;font-size:1.05rem;color:var(--cl-titulo)}
+#dash-root .wk-sec>summary::-webkit-details-marker{display:none}
+#dash-root .wk-sec>summary::after{content:"Recolher ▲";font-family:var(--cl-corpo);font-size:12px;font-weight:600;text-transform:none;color:var(--cl-texto-2)}
+#dash-root .wk-sec:not([open])>summary::after{content:"Expandir ▼"}
+#dash-root .wk-sec>summary:focus-visible{outline:2px solid var(--cl-vermelho);outline-offset:-2px}
+#dash-root .wk-sec>.wk-body{padding:0 16px 16px;display:flex;flex-direction:column;gap:var(--cds-gap-md)}
+#dash-root .wk-kt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:12px}
+#dash-root .wk-kt .t{background:var(--cl-bg);border:1px solid var(--cl-linha);padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+#dash-root .wk-kt .t.bad{border-top:5px solid var(--cl-vermelho)}
+#dash-root .wk-kt .t.warn{border-top:5px solid #F5A524}
+#dash-root .wk-kt .t b{font-family:var(--cl-display);font-weight:900;font-size:2.4rem;line-height:1.05;color:var(--cl-titulo)}
+#dash-root .wk-kt .t span{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--cl-texto-2)}
+#dash-root .wk-kt .t small{font-size:11px;font-weight:500;color:var(--cl-texto-2)}
+#dash-root .wk-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;font-weight:600;color:var(--cl-texto-2)}
+#dash-root .wk-leg i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+#dash-root .wk-bar{display:flex;height:22px;background:var(--cl-suave);overflow:hidden}
+#dash-root .wk-bar i{display:block;height:100%}
+#dash-root .sg-at{background:var(--cl-vermelho)}#dash-root .sg-ag{background:#F5A524}#dash-root .sg-ok{background:var(--cl-texto-2)}#dash-root .sg-vi{background:#0B8A4A}#dash-root .sg-nv{background:var(--cl-vermelho)}
+#dash-root .wk-lin{display:grid;grid-template-columns:minmax(9rem,13rem) minmax(8rem,1fr) auto;gap:8px 16px;align-items:center;padding:10px 14px;border:1px solid var(--cl-linha);background:var(--cl-bg);width:100%;font:inherit;font-family:var(--cl-corpo);color:inherit;text-align:left;min-height:44px;box-sizing:border-box}
+#dash-root button.wk-lin{cursor:pointer}
+#dash-root button.wk-lin:hover{border-color:var(--cl-vermelho)}
+#dash-root .wk-lin .nm{font-weight:800}
+#dash-root .wk-lin .nm small{display:block;font-weight:500;font-size:11px;color:var(--cl-texto-2)}
+#dash-root .wk-lin .nu{display:flex;gap:14px;font-size:12px;font-weight:600;color:var(--cl-texto-2);flex-wrap:wrap}
+#dash-root .wk-lin .nu b{font-family:var(--cl-display);font-weight:900;font-size:1.1rem;color:var(--cl-titulo);margin-right:3px}
+#dash-root .wk-lin .nu .r b{color:var(--cl-mau)}
+#dash-root .wk-colchart{display:flex;align-items:flex-end;gap:8px;height:190px;border-bottom:2px solid var(--cl-linha)}
+#dash-root .wk-colchart div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;font-weight:800;font-size:13px}
+#dash-root .wk-colchart i{display:block;width:100%}
+#dash-root .wk-collab{display:flex;gap:8px}
+#dash-root .wk-collab span{flex:1;min-width:0;text-align:center;font-size:11px;font-weight:600;line-height:1.2;color:var(--cl-texto-2)}
+#dash-root .wk-hb{display:grid;grid-template-columns:minmax(7rem,10rem) 1fr 2.2rem;gap:10px;align-items:center;font-size:12.5px;font-weight:600}
+#dash-root .wk-hb .trk{background:var(--cl-suave);height:18px}
+#dash-root .wk-hb .trk i{display:block;height:100%}
+#dash-root .wk-hb b{text-align:right}
+#dash-root .wk-acoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:12px}
+#dash-root .wk-ac{border:1px solid var(--cl-linha);border-left:6px solid var(--cl-azul);background:var(--cl-bg);padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+#dash-root .wk-ac.r{border-left-color:var(--cl-vermelho)}#dash-root .wk-ac.a{border-left-color:#F5A524}
+#dash-root .wk-ac .n{font-family:var(--cl-display);font-weight:900;font-size:2rem;line-height:1;color:var(--cl-titulo)}
+#dash-root .wk-ac .t{font-weight:700;font-size:13px}
+#dash-root .wk-ac .d{font-size:12px;color:var(--cl-texto-2)}
+#dash-root .wk-ac .bt{display:flex;flex-wrap:wrap;gap:6px}
+#dash-root .wk-tbl tr.clk{cursor:pointer}
+#dash-root .wk-tbl tr.clk:focus-visible{outline:2px solid var(--cl-vermelho);outline-offset:-2px}
+#dash-root .wk-tbl tr.det td{background:var(--cl-suave);border-bottom:2px solid var(--cl-azul)}
+#dash-root .wk-det{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:10px 18px;padding:6px 2px}
+#dash-root .wk-det .k{display:block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--cl-texto-2)}
+#dash-root .wk-det b{font-weight:700}
+#dash-root .wk-det .w2{grid-column:1/-1}
+#dash-root .wk-det p{margin:2px 0 0;white-space:normal;max-width:90ch}
+#dash-root .wk-det .wk-btn{align-self:end;text-decoration:none;display:inline-flex;align-items:center;justify-self:start}
+#dash-root .wk-pill.warn{border-color:#F5A524;color:#8A5300;background:#FFF3DC}
+#dash-root .cl-noite .wk-pill.warn{background:#4A3300;color:#FFD38A}
+@media (max-width:640px){#dash-root .wk-lin{grid-template-columns:minmax(0,1fr)}#dash-root .wk-hb{grid-template-columns:minmax(5rem,7rem) minmax(0,1fr) 2.2rem}}
 @media print{#dash-root .wk-crumb,#dash-root .wk-form,#dash-root .wk-tabs,#dash-root .cl-modo{display:none}}
 </style>
 
@@ -205,6 +262,31 @@ html,body{margin:0;background:#fff;color:#000315;font-family:Montserrat,system-u
 <div class="cl-in">
 <div class="wk" id="weekly">
   <section id="inicio" class="wk-col">
+    <details class="wk-sec" open><summary>Resumo geral</summary><div class="wk-body">
+      <div class="wk-kt" data-draw="kpiGeral" data-source="geral"></div>
+    </div></details>
+
+    <details class="wk-sec" open><summary>Resultado por time</summary><div class="wk-body">
+      <p class="wk-muted">Atraso é só prazo vencido no board. "Sem atualização" é outro indicador: projeto sem comentário há mais de 5 dias úteis. Clique num time para abrir a página dele.</p>
+      <div class="wk-leg"><span><i class="sg-at"></i>Atrasados (prazo vencido)</span><span><i class="sg-ag"></i>Aguardando o comercial</span><span><i class="sg-ok"></i>Demais em andamento</span></div>
+      <div class="wk-col" data-draw="graficoTimes" data-source="projetos"></div>
+    </div></details>
+
+    <details class="wk-sec" open><summary>Precisa de ação hoje</summary><div class="wk-body">
+      <div class="wk-acoes" data-draw="acoesHoje" data-source="projetos"></div>
+    </div></details>
+
+    <div class="wk-cols">
+      <details class="wk-sec" open><summary>Projetos por etapa</summary><div class="wk-body">
+        <div class="wk-col" data-draw="graficoEtapas" data-source="projetos"></div>
+      </div></details>
+      <details class="wk-sec" open><summary>Quem tem mais pendência</summary><div class="wk-body">
+        <p class="wk-muted">Projetos aguardando resposta do comercial.</p>
+        <div class="wk-col" data-draw="rankPend" data-source="projetos"></div>
+      </div></details>
+    </div>
+
+    <details class="wk-sec" open><summary>Times por carteira</summary><div class="wk-body">
     <div class="wk-cols">
       <div class="wk-col" id="col-c2">
         <div>
@@ -222,6 +304,8 @@ html,body{margin:0;background:#fff;color:#000315;font-family:Montserrat,system-u
       </div>
     </div>
 
+    </div></div></details>
+
     <div class="wk-col" id="sem-time">
       <div>
         <h2>Sem time definido</h2>
@@ -236,6 +320,7 @@ html,body{margin:0;background:#fff;color:#000315;font-family:Montserrat,system-u
         <p class="wk-muted">Simulações da Projeção de Custos criadas desde 01/12. Os concluídos entram no time pelo número da Sourcing Task.</p>
       </div>
       <div class="wk-big" data-draw="filaResumo" data-source="fila_resumo"></div>
+      <div class="wk-col" data-draw="filaTimes" data-source="resumo_times"></div>
     </div>
   </section>
 
@@ -247,6 +332,24 @@ html,body{margin:0;background:#fff;color:#000315;font-family:Montserrat,system-u
 
     <div class="wk-cards" data-draw="pessoas" data-source="resumo_pessoas"></div>
 
+    <details class="wk-sec" open><summary>Visão do time</summary><div class="wk-body">
+      <div class="wk-kt" data-draw="timeResumo" data-source="resumo_times"></div>
+      <div class="wk-cols">
+        <div class="wk-col"><h3>Status dos projetos</h3><div class="wk-col" data-draw="timeEtapas" data-source="projetos"></div></div>
+        <div class="wk-col"><h3>Viabilidade dos concluídos</h3><div class="wk-col" data-draw="timeViab" data-source="resumo_pessoas"></div></div>
+      </div>
+    </div></details>
+
+    <details class="wk-sec" open><summary>Responder agora</summary><div class="wk-body">
+      <p class="wk-muted">Projetos aguardando resposta do comercial, com o prazo mais perto primeiro. Clique na linha para ver o detalhe.</p>
+      <div class="wk-tbl">
+        <table data-source="projetos" data-row-key="id" id="tabela-resp">
+          <thead><tr><th>Projeto</th><th>Comercial</th><th>Etapa</th><th>Prazo</th><th>Situação do prazo</th><th>Sem atualização</th></tr></thead>
+          <tbody data-draw="timeResp"></tbody>
+        </table>
+      </div>
+    </div></details>
+
     <div class="wk-row wk-tabs" role="tablist" aria-label="Seções do time">
       <button type="button" class="wk-btn" role="tab" id="tab-andamento" data-tab="andamento" aria-pressed="true">Em andamento</button>
       <button type="button" class="wk-btn" role="tab" id="tab-concluidos" data-tab="concluidos" aria-pressed="false">Concluídos (viabilidade)</button>
@@ -257,7 +360,7 @@ html,body{margin:0;background:#fff;color:#000315;font-family:Montserrat,system-u
 
     <div id="painel-andamento" class="wk-col">
       <div class="wk-row" data-draw="filtroChip"></div>
-      <p class="wk-muted">Ordenados por risco: atrasados, prazo mais perto e mais dias úteis sem comentário. Clique num número dos cards para filtrar e no projeto para abrir no Teamwork.</p>
+      <p class="wk-muted">Ordenados por risco: atrasados, prazo mais perto e mais dias úteis sem comentário. Clique num número dos cards para filtrar, na linha para ver o detalhe e no nome do projeto para abrir no Teamwork.</p>
       <div class="wk-tbl">
         <table data-source="projetos" data-row-key="id" id="tabela-andamento">
           <thead><tr>
@@ -267,7 +370,7 @@ html,body{margin:0;background:#fff;color:#000315;font-family:Montserrat,system-u
             <th data-field="prazo">Prazo</th>
             <th data-field="situacao">Situação</th>
             <th data-field="dias_aberto">Dias em aberto</th>
-            <th data-field="dias_uteis_sem_coment">Dias úteis sem comentário</th>
+            <th data-field="dias_uteis_sem_coment">Sem atualização (dias úteis)</th>
             <th data-field="aguardando">Aguardando</th>
             <th data-field="analista">Analista</th>
             <th data-field="resumo">Último resumo</th>
@@ -450,14 +553,16 @@ dash.calc('geral', {
     abertos: projetos.length,
     atrasados: projetos.filter((p) => p.situacao === 'Atrasada').length,
     aguard_comercial: projetos.filter((p) => p.aguardando === 'comercial').length,
+    sem_coment5: projetos.filter((p) => (p.dias_uteis_sem_coment ?? 0) > 5).length,
     sem_time: projetos.filter((p) => p.supervisor === 'Sem time').length
   }]
 });
 
 /* ---------- estado e navegação ---------- */
 const W = window.WK = window.WK || { sup: null, com: null, tab: 'andamento', boot: false };
+W.det = W.det || new Set();
 const slug = (s) => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const DRAWS = ['crumb','timeTitulo','timeSub','pessoas','filtroCom','filtroChip','timeProj','timeConc','ataComercial','atasLista'];
+const DRAWS = ['crumb','timeTitulo','timeSub','pessoas','filtroCom','filtroChip','timeProj','timeConc','timeResumo','timeEtapas','timeViab','timeResp','ataComercial','atasLista'];
 
 function aplicar() {
   document.querySelectorAll('#inicio').forEach((s) => { s.hidden = !!W.sup; });
@@ -530,7 +635,7 @@ const okAll = (...ids) => st(...ids).every((s) => s === 'ok');
 const failMsg = (el, ...ids) => { if (st(...ids).includes('error')) { el.replaceChildren(E('p', { cls: 'wk-empty', text: 'Não foi possível carregar estes dados.' })); return true; } return false; };
 const tirarSkel = (el) => el.classList.remove('dash-skeleton');
 
-const FILTROS = { abertos: 'Todos os projetos', atrasados: 'Atrasados', review: 'Em Review', aguard_comercial: 'Aguardando o comercial', sem_coment5: 'Sem comentário > 5 dias úteis' };
+const FILTROS = { abertos: 'Todos os projetos', atrasados: 'Atrasados (prazo vencido)', review: 'Em Review', aguard_comercial: 'Aguardando o comercial', sem_coment5: 'Sem atualização > 5 dias úteis' };
 function kpis(src, where, r, med, onPick) {
   const it = (f, rot, bad) => E('div', { cls: (bad && r[f] > 0 ? 'bad ' : '') + 'pick', role: 'button', tabindex: '0', title: 'Ver ' + rot,
       click: (ev) => { ev.stopPropagation(); if (onPick) onPick(f === 'abertos' ? null : f); } },
@@ -538,8 +643,8 @@ function kpis(src, where, r, med, onPick) {
     E('span', { text: rot }),
     med ? E('span', { cls: 'med', 'data-source': src, 'data-field': 'med_' + f, 'data-where': where, text: 'mediana do time: ' + String(r['med_' + f]).replace('.', ',') }) : null);
   return E('div', { cls: 'wk-kp' },
-    it('abertos', 'projetos abertos'), it('atrasados', 'atrasados', true), it('review', 'em Review'),
-    it('aguard_comercial', 'aguardando o comercial', true), it('sem_coment5', 'sem comentário > 5 dias úteis', true));
+    it('abertos', 'projetos abertos'), it('atrasados', 'atrasados (prazo)', true), it('review', 'em Review'),
+    it('aguard_comercial', 'aguardando o comercial', true), it('sem_coment5', 'sem atualização > 5 du', true));
 }
 function vv(src, where, r) {
   return E('div', { cls: 'wk-vv' },
@@ -654,20 +759,21 @@ dash.draw('timeProj', (tb) => {
   const FT = { atrasados: (r) => r.situacao === 'Atrasada', review: (r) => r.coluna === 'Review', aguard_comercial: (r) => r.aguardando === 'comercial', sem_coment5: (r) => (r.dias_uteis_sem_coment ?? 0) > 5 };
   const rows = p.data.filter((r) => r.supervisor === W.sup && (!W.com || r.comercial === W.com || (semEq(r) && r.comercial_teamwork === W.com)) && (!W.filtro || FT[W.filtro](r))).sort(ordem);
   if (!rows.length) { tb.replaceChildren(E('tr', {}, E('td', { colspan: 10, cls: 'wk-empty', text: 'Nenhum projeto aberto.' }))); return; }
-  tb.replaceChildren(...rows.map((r) => {
+  tb.replaceChildren(...rows.flatMap((r) => {
     const sit = r.situacao === 'Atrasada' ? 'bad' : r.situacao === 'Em prazo' ? 'ok' : 'warn';
     const lk = url(r.link);
-    return E('tr', { 'data-key': r.id },
+    const tr = E('tr', { 'data-key': r.id },
       E('td', {}, lk ? E('a', { href: lk, target: '_blank', rel: 'noopener', text: r.tarefa }) : r.tarefa),
       E('td', {}, r.comercial || r.comercial_teamwork || '—', r.origem_comercial && r.origem_comercial !== 'Teamwork' ? E('span', { cls: 'wk-pill', style: 'margin-left:6px', title: r.origem_comercial === 'Fila de viabilidade' ? 'Comercial informado na fila de viabilidade (GitHub)' : 'Comercial identificado pela interação na task', text: r.origem_comercial.toLowerCase() }) : null),
       E('td', { text: r.coluna || '—' }),
       E('td', { text: br(r.prazo) }),
       E('td', {}, E('span', { cls: 'wk-pill ' + sit, text: r.situacao || '—' })),
       E('td', { text: r.dias_aberto ?? '—' }),
-      E('td', { text: r.dias_uteis_sem_coment ?? '—' }),
+      E('td', {}, semAtu(r)),
       E('td', { text: r.aguardando ? r.aguardando[0].toUpperCase() + r.aguardando.slice(1) : '—' }),
       E('td', { text: r.analista || '—' }),
       E('td', { cls: 'res', text: r.resumo || '' }));
+    return linha(tr, r, 10);
   }));
 });
 
@@ -710,6 +816,164 @@ dash.draw('timeConc', (tb) => {
       E('td', {}, la ? E('a', { href: la, target: '_blank', rel: 'noopener', text: r.data_analise || 'abrir' }) : (r.data_analise || '—')),
       E('td', { cls: 'res', text: (r.observacao || '') + (r.volta_ao_sourcing === 'sim' ? ' · volta ao sourcing' : '') }),
       E('td', {}, ls ? E('a', { href: ls, target: '_blank', rel: 'noopener', text: r.simulacao }) : r.simulacao));
+  }));
+});
+
+/* ---------- auxiliares de gráfico e detalhe ---------- */
+const ETAPAS = [['Não iniciado',['Não Iniciado']],['1 cotação',['1 cotação']],['2 cotações',['2 cotações']],['3 cotações',['3 cotações']],['Doing',['Doing','Hot/Doing']],['Amostra',['Amostra']],['Review',['Review']],['Purchase / fechado',['Purchase/Projeto Fechado']],['Cliente / outras',['Cliente','Sem coluna']]];
+const porEtapa = (ps) => ETAPAS.map(([nome, cols]) => [nome, ps.filter((x) => cols.includes(x.coluna)).length]);
+const corEtapa = (i) => (i < 4 ? '#8EA8DE' : i < 6 ? '#1C52BD' : i === 6 ? '#001489' : '#0B8A4A');
+const isAt = (x) => x.situacao === 'Atrasada';
+const isAg = (x) => x.aguardando === 'comercial';
+const isSa = (x) => (x.dias_uteis_sem_coment ?? 0) > 5;
+const nomeTime = (s) => (s === 'Sem time' ? 'Sem time definido' : 'Time ' + s.split(' ')[0]);
+const semAtu = (r) => (r.dias_uteis_sem_coment == null ? '—' : E('span', { cls: 'wk-pill' + (isSa(r) ? ' warn' : ''), text: r.dias_uteis_sem_coment + ' du' }));
+const barra = (segs, total, w) => E('div', { cls: 'wk-bar', role: 'img', style: 'width:' + w + '%', 'aria-label': segs.map(([c, n, t]) => n + ' ' + t).join(', ') + ' de ' + total },
+  ...segs.map(([c, n, t]) => (n ? E('i', { cls: c, title: n + ' ' + t, style: 'width:' + (n / total * 100) + '%' }) : null)));
+const tile = (cls, n, rot, sub) => E('div', { cls: 't ' + cls }, E('b', { text: String(n) }), E('span', { text: rot }), sub ? E('small', { text: sub }) : null);
+
+function detalhe(r, n) {
+  const lk = url(r.link), dp = r.dias_para_prazo;
+  const prz = !r.prazo ? 'sem prazo' : br(r.prazo) + (dp == null ? '' : dp < 0 ? ' · vencido há ' + (-dp) + ' d' : dp === 0 ? ' · vence hoje' : ' · faltam ' + dp + ' d');
+  const cel = (k, v) => E('div', {}, E('span', { cls: 'k', text: k }), E('b', { text: v }));
+  return E('tr', { cls: 'det' }, E('td', { colspan: n }, E('div', { cls: 'wk-det' },
+    cel('Comercial', r.comercial || r.comercial_teamwork || '—'), cel('Etapa', r.coluna || '—'), cel('Prazo', prz), cel('Situação do prazo', r.situacao || '—'),
+    cel('Sem atualização', r.dias_uteis_sem_coment == null ? '—' : r.dias_uteis_sem_coment + ' dias úteis (último comentário ' + br(r.ultimo_comentario) + ')'),
+    cel('Aguardando', r.aguardando ? r.aguardando[0].toUpperCase() + r.aguardando.slice(1) : '—'), cel('Analista', r.analista || '—'), cel('Em aberto há', r.dias_aberto == null ? '—' : r.dias_aberto + ' dias'),
+    E('div', { cls: 'w2' }, E('span', { cls: 'k', text: 'Último resumo' }), E('p', { text: r.resumo || '—' })),
+    lk ? E('a', { cls: 'wk-btn pri', href: lk, target: '_blank', rel: 'noopener', text: 'Abrir task no Teamwork' }) : null)));
+}
+function linha(tr, r, n) {
+  const abre = W.det.has(r.id);
+  tr.classList.add('clk'); tr.setAttribute('tabindex', '0'); tr.setAttribute('aria-expanded', String(abre));
+  const alt = (ev) => { if (ev.target.closest && ev.target.closest('a')) return; if (W.det.has(r.id)) W.det.delete(r.id); else W.det.add(r.id); dash.draw('timeProj'); dash.draw('timeResp'); };
+  tr.addEventListener('click', alt);
+  tr.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); alt(ev); } });
+  return abre ? [tr, detalhe(r, n)] : [tr];
+}
+
+/* ---------- visão geral: indicadores, gráficos, ações ---------- */
+dash.draw('kpiGeral', (el) => {
+  tirarSkel(el);
+  const g = dash.data('geral');
+  if (g.status !== 'ok' || !g.data.length) { el.replaceChildren(); return; }
+  const r = g.data[0];
+  el.replaceChildren(tile('', r.abertos, 'projetos abertos', 'no board de Sourcing'), tile('bad', r.atrasados, 'atrasados', 'prazo vencido no board'),
+    tile('warn', r.sem_coment5, 'sem atualização', 'sem comentário há mais de 5 dias úteis'), tile('warn', r.aguard_comercial, 'aguardando o comercial', 'precisam de resposta'),
+    tile('', r.sem_time, 'sem time definido', 'redistribuir na weekly'));
+});
+
+dash.draw('graficoTimes', (el) => {
+  tirarSkel(el);
+  const p = dash.data('projetos'), t = dash.data('times');
+  if (p.status !== 'ok' || t.status !== 'ok') { el.replaceChildren(); return; }
+  const sups = [...new Set(t.data.map((x) => x.supervisor).filter(Boolean))];
+  const ordem2 = [...sups.filter((s) => p.data.some((x) => x.supervisor === s)), 'Sem time'];
+  const max = Math.max(1, ...ordem2.map((s) => p.data.filter((x) => x.supervisor === s).length));
+  el.replaceChildren(...ordem2.map((s) => {
+    const ps = p.data.filter((x) => x.supervisor === s);
+    const at = ps.filter(isAt).length, ag = ps.filter((x) => isAg(x) && !isAt(x)).length, sa = ps.filter(isSa).length;
+    const cart = (t.data.find((x) => x.supervisor === s) || {}).carteira;
+    return E('button', { type: 'button', cls: 'wk-lin', click: () => window.WK.ir(s) },
+      E('span', { cls: 'nm' }, nomeTime(s), E('small', { text: s === 'Sem time' ? 'comercial não identificado' : s + (cart ? ' · ' + cart : '') })),
+      barra([['sg-at', at, 'atrasados'], ['sg-ag', ag, 'aguardando o comercial'], ['sg-ok', ps.length - at - ag, 'demais']], ps.length, ps.length / max * 100),
+      E('span', { cls: 'nu' }, E('span', {}, E('b', { text: String(ps.length) }), 'abertos'), E('span', { cls: 'r' }, E('b', { text: String(at) }), 'atrasados'),
+        E('span', {}, E('b', { text: String(ps.filter(isAg).length) }), 'aguardando'), E('span', {}, E('b', { text: String(sa) }), 'sem atualização')));
+  }));
+});
+
+dash.draw('acoesHoje', (el) => {
+  tirarSkel(el);
+  const p = dash.data('projetos'), f = dash.data('fila_resumo');
+  if (p.status !== 'ok') { el.replaceChildren(); return; }
+  const sups = [...new Set(p.data.map((x) => x.supervisor))];
+  const por = (fn, filtro) => sups.map((s) => [s, p.data.filter((x) => x.supervisor === s && fn(x)).length]).filter((x) => x[1]).map(([s, n]) =>
+    E('button', { type: 'button', cls: 'wk-btn', text: nomeTime(s) + ' (' + n + ')', click: () => window.WK.ir(s, null, filtro) }));
+  const card = (cls, n, t, d, bts) => E('div', { cls: 'wk-ac ' + cls }, E('span', { cls: 'n', text: String(n) }), E('span', { cls: 't', text: t }), E('span', { cls: 'd', text: d }), E('div', { cls: 'bt' }, ...bts));
+  const semAg = p.data.filter((x) => x.supervisor === 'Sem time' && isAg(x)).length;
+  const retidas = f.status === 'ok' && f.data.length ? f.data[0].retidas : 0;
+  el.replaceChildren(
+    card('a', semAg, 'Aguardando resposta, sem time', 'Projetos sem comercial identificado. Redistribuir na weekly.', [E('button', { type: 'button', cls: 'wk-btn pri', text: 'Abrir sem time', click: () => window.WK.ir('Sem time', null, 'aguard_comercial') })]),
+    card('r', p.data.filter(isAt).length, 'Atrasados (prazo vencido)', 'Prazo da task já passou no board.', por(isAt, 'atrasados')),
+    card('a', p.data.filter(isSa).length, 'Sem atualização > 5 dias úteis', 'Sem comentário recente. Cobrar retorno antes de esfriar.', por(isSa, 'sem_coment5')),
+    card('', retidas, 'Simulações retidas', 'Decidir se voltam ao Sourcing ou encerram.', [E('button', { type: 'button', cls: 'wk-btn pri', text: 'Ver fila de viabilidade', click: () => { const e = document.querySelector('#fila'); if (e) e.scrollIntoView({ block: 'start' }); } })]));
+});
+
+function etapasHorizontal(el, ps) {
+  const e = porEtapa(ps), max = Math.max(1, ...e.map((x) => x[1]));
+  el.replaceChildren(...e.map(([nome, n], i) => E('div', { cls: 'wk-hb' }, E('span', { text: nome }), E('div', { cls: 'trk' }, E('i', { style: 'width:' + (n / max * 100) + '%;background:' + corEtapa(i) })), E('b', { text: String(n) }))));
+}
+dash.draw('graficoEtapas', (el) => {
+  tirarSkel(el);
+  const p = dash.data('projetos');
+  if (p.status !== 'ok') { el.replaceChildren(); return; }
+  const e = porEtapa(p.data), max = Math.max(1, ...e.map((x) => x[1]));
+  el.replaceChildren(
+    E('div', { cls: 'wk-colchart', role: 'img', 'aria-label': e.map(([n, v]) => n + ': ' + v).join('; ') }, ...e.map(([nome, n], i) => E('div', {}, E('span', { text: String(n) }), E('i', { style: 'height:' + Math.round(n / max * 140) + 'px;background:' + corEtapa(i) })))),
+    E('div', { cls: 'wk-collab' }, ...e.map(([nome]) => E('span', { text: nome }))));
+});
+
+dash.draw('rankPend', (el) => {
+  tirarSkel(el);
+  const p = dash.data('projetos');
+  if (p.status !== 'ok') { el.replaceChildren(); return; }
+  const m = new Map();
+  for (const x of p.data.filter(isAg)) { const k = x.comercial || 'Sem comercial definido'; const o = m.get(k) || { n: 0, s: x.comercial ? x.supervisor : 'Sem time' }; o.n++; m.set(k, o); }
+  const rows = [...m.entries()].sort((a, b) => b[1].n - a[1].n).slice(0, 8), max = Math.max(1, ...rows.map((x) => x[1].n));
+  el.replaceChildren(...rows.map(([nome, o]) => E('div', { cls: 'wk-hb' }, E('span', { text: nome }), E('div', { cls: 'trk' }, E('i', { cls: 'sg-ag', style: 'width:' + (o.n / max * 100) + '%' })), E('b', { text: String(o.n) }))));
+});
+
+dash.draw('filaTimes', (el) => {
+  tirarSkel(el);
+  const d = dash.data('resumo_times');
+  if (d.status !== 'ok') { el.replaceChildren(); return; }
+  const rows = d.data.filter((r) => r.viaveis + r.nao_viaveis > 0), max = Math.max(1, ...rows.map((r) => r.viaveis + r.nao_viaveis));
+  el.replaceChildren(E('div', { cls: 'wk-leg' }, E('span', {}, E('i', { cls: 'sg-vi' }), 'Viável'), E('span', {}, E('i', { cls: 'sg-nv' }), 'Não viável')),
+    ...rows.map((r) => E('div', { cls: 'wk-lin' }, E('span', { cls: 'nm', text: nomeTime(r.supervisor) }),
+      barra([['sg-vi', r.viaveis, 'viáveis'], ['sg-nv', r.nao_viaveis, 'não viáveis']], r.viaveis + r.nao_viaveis, (r.viaveis + r.nao_viaveis) / max * 100),
+      E('span', { cls: 'nu' }, E('span', {}, E('b', { text: String(r.viaveis) }), 'viáveis'), E('span', { cls: 'r' }, E('b', { text: String(r.nao_viaveis) }), 'não viáveis')))));
+});
+
+/* ---------- página do time: resumo, gráficos e responder agora ---------- */
+const escopo = () => {
+  const p = dash.data('projetos');
+  if (p.status !== 'ok' || !W.sup) return null;
+  const semEq = (r) => !r.comercial || W.sup === 'Sem time';
+  return p.data.filter((r) => r.supervisor === W.sup && (!W.com || r.comercial === W.com || (semEq(r) && r.comercial_teamwork === W.com)));
+};
+dash.draw('timeResumo', (el) => {
+  tirarSkel(el);
+  const ps = escopo();
+  if (!ps) { el.replaceChildren(); return; }
+  el.replaceChildren(tile('', ps.length, 'projetos abertos', W.com || nomeTime(W.sup)), tile('bad', ps.filter(isAt).length, 'atrasados', 'prazo vencido no board'),
+    tile('warn', ps.filter(isSa).length, 'sem atualização', 'mais de 5 dias úteis sem comentário'), tile('warn', ps.filter(isAg).length, 'aguardando o comercial', 'precisam de resposta'),
+    tile('', ps.filter((x) => x.coluna === 'Review').length, 'em Review', ''));
+});
+dash.draw('timeEtapas', (el) => { tirarSkel(el); const ps = escopo(); if (!ps) { el.replaceChildren(); return; } etapasHorizontal(el, ps); });
+dash.draw('timeViab', (el) => {
+  tirarSkel(el);
+  const d = dash.data('resumo_pessoas');
+  if (d.status !== 'ok' || !W.sup) { el.replaceChildren(); return; }
+  let rows = d.data.filter((r) => r.supervisor === W.sup && (!W.com || r.comercial === W.com) && r.viaveis + r.nao_viaveis > 0);
+  if (!rows.length) { el.replaceChildren(E('p', { cls: 'wk-empty', text: W.sup === 'Sem time' ? 'Concluídos sem comercial aparecem na visão geral.' : 'Nenhum concluído na fila de viabilidade.' })); return; }
+  const max = Math.max(1, ...rows.map((r) => r.viaveis + r.nao_viaveis));
+  el.replaceChildren(E('div', { cls: 'wk-leg' }, E('span', {}, E('i', { cls: 'sg-vi' }), 'Viável'), E('span', {}, E('i', { cls: 'sg-nv' }), 'Não viável')),
+    ...rows.map((r) => E('div', { cls: 'wk-hb', style: 'grid-template-columns:minmax(7rem,10rem) 1fr 4.5rem' }, E('span', { text: r.comercial }),
+      barra([['sg-vi', r.viaveis, 'viáveis'], ['sg-nv', r.nao_viaveis, 'não viáveis']], r.viaveis + r.nao_viaveis, (r.viaveis + r.nao_viaveis) / max * 100), E('b', { text: r.viaveis + ' / ' + r.nao_viaveis }))));
+});
+dash.draw('timeResp', (tb) => {
+  if (!W.sup) { tb.replaceChildren(); return; }
+  const ps = escopo();
+  if (!ps) { tb.replaceChildren(); return; }
+  const rows = ps.filter(isAg).sort((a, b) => (a.dias_para_prazo ?? 9999) - (b.dias_para_prazo ?? 9999));
+  if (!rows.length) { tb.replaceChildren(E('tr', {}, E('td', { colspan: 6, cls: 'wk-empty', text: 'Nada aguardando o comercial neste filtro.' }))); return; }
+  tb.replaceChildren(...rows.flatMap((r) => {
+    const lk = url(r.link), sit = isAt(r) ? 'bad' : r.situacao === 'Em prazo' ? 'ok' : 'warn';
+    const tr = E('tr', { 'data-key': r.id },
+      E('td', {}, lk ? E('a', { href: lk, target: '_blank', rel: 'noopener', text: r.tarefa }) : r.tarefa),
+      E('td', { text: r.comercial || r.comercial_teamwork || '—' }), E('td', { text: r.coluna || '—' }), E('td', { text: br(r.prazo) }),
+      E('td', {}, E('span', { cls: 'wk-pill ' + sit, text: r.situacao || '—' })), E('td', {}, semAtu(r)));
+    return linha(tr, r, 6);
   }));
 });
 

@@ -15,6 +15,7 @@ html = f'''<!doctype html>
 :root{{--cds-font-size-caption:.78rem;--cds-gap-sm:8px;--cds-gap-md:14px;--cds-gap-lg:22px;--cds-pad-lg:22px;--cds-pad-xl:34px}}
 html,body{{margin:0;background:#fff;color:#000315;font-family:Montserrat,system-ui,sans-serif}}
 .dash-skeleton{{opacity:.6}}
+[hidden]{{display:none!important}}
 </style>
 </head>
 <body>
