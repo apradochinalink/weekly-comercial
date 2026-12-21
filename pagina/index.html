@@ -295,6 +295,8 @@
 
     <div id="painel-concluidos" class="wk-col" hidden>
       <p class="wk-muted">Simulações publicadas na fila de viabilidade cuja Sourcing Task está ligada a este time. Concluídos sem comercial identificado aparecem em "Sem time definido".</p>
+      <p class="wk-muted">Após ajuste (só não viáveis, lido da linha de recuperação da fila): <b>Fecha com ajuste</b> de quantidade, regime ou FOB (depende de confirmar); <b>Fecha em parte</b> tirando itens; <b>Volta ao Sourcing</b> ou <b>Ação comercial</b> quando o ajuste não resolve.</p>
+      <div data-draw="concResumo"></div>
       <div class="wk-tbl">
         <table data-source="concluidos" data-row-key="simulacao" id="tabela-concluidos">
           <thead><tr>
@@ -302,10 +304,12 @@
             <th data-field="produto">Produto</th>
             <th data-field="comercial">Comercial</th>
             <th data-field="veredito">Veredito</th>
+            <th data-field="desfecho">Após ajuste</th>
             <th data-field="referencia">Referência</th>
             <th data-field="data_analise">Análise</th>
             <th data-field="observacao">Linha de recuperação</th>
             <th data-field="simulacao">Simulação</th>
+            <th data-field="sourcing_task">Sourcing Task</th>
           </tr></thead>
           <tbody data-draw="timeConc"></tbody>
         </table>
@@ -379,6 +383,18 @@ dash.calc('projetos', {
   }
 });
 
+const desfecho = (veredito, obs, volta) => {
+  if (veredito !== 'Não Viável') return '';
+  const p = String(obs || '').trim();
+  const sim = volta === 'sim';
+  if (!p) return 'Ação comercial';
+  if (/^Fecha (com|no) |^Alavanca de volume.*\bfecha|confirmar se cliente opera no Presumido\/Real \(fecha/i.test(p) && !/retirar item/i.test(p)) return 'Fecha com ajuste';
+  if (/^Não fecha nem|sourcing\/comercial|rever alvos?[^.]*com o comercial/i.test(p)) return 'Ação comercial';
+  if (/^Não fecha/i.test(p)) return sim ? 'Volta ao Sourcing' : 'Ação comercial';
+  if (/demais fecham|resto fecha|Kits fecham|pneumático fecha|válvula fecha|retirar item|Seguir (só )?(com|sem) |Tirar (a|o|esses)|^Retirar/i.test(p)) return 'Fecha em parte';
+  return sim || /(pedir|negociar) FOB/i.test(p) ? 'Volta ao Sourcing' : 'Ação comercial';
+};
+
 dash.calc('concluidos', {
   title: 'Concluídos da fila de viabilidade',
   description: 'Simulações publicadas, ligadas ao comercial pela coluna comercial da fila de viabilidade (ou, se vazia, pela Sourcing Task aberta) e ao time pelo mapa dos times.',
@@ -393,7 +409,7 @@ dash.calc('concluidos', {
       const f = alias.get(key(v.comercial));
       const p = f ? { comercial: f.comercial, supervisor: f.supervisor, carteira: f.carteira } : byId.get(String(v.sourcing_task || ''));
       return { simulacao: String(v.simulacao), cliente: v.cliente, produto: v.produto, veredito: v.veredito || '', referencia: v.referencia || '',
-        data_analise: v.data_analise || '', observacao: v.observacao || '', volta_ao_sourcing: v.volta_ao_sourcing || '', sourcing_task: v.sourcing_task || '',
+        data_analise: v.data_analise || '', desfecho: desfecho(v.veredito, v.observacao, v.volta_ao_sourcing), observacao: v.observacao || '', volta_ao_sourcing: v.volta_ao_sourcing || '', sourcing_task: v.sourcing_task || '',
         link_simulacao: v.link_simulacao, link_analise: v.link_analise || '',
         comercial: p && p.comercial ? p.comercial : '', supervisor: p && p.comercial ? p.supervisor : '', carteira: p && p.comercial ? p.carteira : '' };
     });
@@ -475,7 +491,7 @@ dash.calc('geral', {
 const W = window.WK = window.WK || { sup: null, com: null, tab: 'andamento', boot: false };
 W.det = W.det || new Set();
 const slug = (s) => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const DRAWS = ['crumb','timeTitulo','timeSub','pessoas','filtroCom','filtroChip','timeProj','timeConc','timeResumo','timeEtapas','timeViab','timeResp','ataComercial','atasLista'];
+const DRAWS = ['crumb','timeTitulo','timeSub','pessoas','filtroCom','filtroChip','timeProj','timeConc','concResumo','timeResumo','timeEtapas','timeViab','timeResp','ataComercial','atasLista'];
 
 function aplicar() {
   document.querySelectorAll('#inicio').forEach((s) => { s.hidden = !!W.sup; });
@@ -714,22 +730,35 @@ dash.draw('filtroChip', (el) => {
 
 dash.draw('timeConc', (tb) => {
   if (!W.sup) { tb.replaceChildren(); return; }
-  if (dash.data('viabilidade').status === 'error') { tb.replaceChildren(E('tr', {}, E('td', { colspan: 8, cls: 'wk-empty', text: 'Não foi possível carregar a fila de viabilidade.' }))); return; }
+  if (dash.data('viabilidade').status === 'error') { tb.replaceChildren(E('tr', {}, E('td', { colspan: 10, cls: 'wk-empty', text: 'Não foi possível carregar a fila de viabilidade.' }))); return; }
   const c = dash.data('concluidos');
   if (c.status !== 'ok') { tb.replaceChildren(); return; }
   const rows = W.sup === 'Sem time' ? c.data.filter((r) => !r.supervisor) : c.data.filter((r) => r.supervisor === W.sup && (!W.com || r.comercial === W.com));
-  if (!rows.length) { tb.replaceChildren(E('tr', {}, E('td', { colspan: 8, cls: 'wk-empty', text: 'Nenhuma simulação publicada ligada a este filtro.' }))); return; }
+  if (!rows.length) { tb.replaceChildren(E('tr', {}, E('td', { colspan: 10, cls: 'wk-empty', text: 'Nenhuma simulação publicada ligada a este filtro.' }))); return; }
   tb.replaceChildren(...rows.map((r) => {
     const v = r.veredito === 'Viável' ? 'ok' : r.veredito === 'Não Viável' ? 'bad' : '';
     const ls = url(r.link_simulacao), la = url(r.link_analise);
+    const st = /^\d+$/.test(r.sourcing_task) ? r.sourcing_task : '';
     return E('tr', { 'data-key': r.simulacao },
       E('td', { text: r.cliente }), E('td', { cls: 'res', text: r.produto }), E('td', { text: r.comercial || '—' }),
       E('td', {}, E('span', { cls: 'wk-pill ' + v, text: r.veredito || '—' })),
+      E('td', {}, r.desfecho ? E('span', { cls: 'wk-pill ' + COR_DESFECHO[r.desfecho], text: r.desfecho }) : '—'),
       E('td', { text: r.referencia || '—' }),
       E('td', {}, la ? E('a', { href: la, target: '_blank', rel: 'noopener', text: r.data_analise || 'abrir' }) : (r.data_analise || '—')),
-      E('td', { cls: 'res', text: (r.observacao || '') + (r.volta_ao_sourcing === 'sim' ? ' · volta ao sourcing' : '') }),
-      E('td', {}, ls ? E('a', { href: ls, target: '_blank', rel: 'noopener', text: r.simulacao }) : r.simulacao));
+      E('td', { cls: 'res', text: r.observacao || (r.desfecho ? 'A fila não trouxe ajuste sugerido.' : '') }),
+      E('td', {}, ls ? E('a', { href: ls, target: '_blank', rel: 'noopener', text: r.simulacao }) : r.simulacao),
+      E('td', {}, st ? E('a', { href: 'https://project.chinalinktrading.com/app/tasks/' + st, target: '_blank', rel: 'noopener', text: st }) : '—'));
   }));
+});
+
+const COR_DESFECHO = { 'Fecha com ajuste': 'ok', 'Fecha em parte': 'warn', 'Volta ao Sourcing': 'bad', 'Ação comercial': '' };
+dash.draw('concResumo', (el) => {
+  const c = dash.data('concluidos');
+  if (!W.sup || c.status !== 'ok') { el.replaceChildren(); return; }
+  const nv = (W.sup === 'Sem time' ? c.data.filter((r) => !r.supervisor) : c.data.filter((r) => r.supervisor === W.sup && (!W.com || r.comercial === W.com))).filter((r) => r.desfecho);
+  if (!nv.length) { el.replaceChildren(); return; }
+  el.replaceChildren(E('span', { cls: 'wk-muted', text: nv.length + ' não viáveis: ' }),
+    ...Object.entries(COR_DESFECHO).map(([nome, cor]) => E('span', { cls: 'wk-pill ' + cor, style: 'margin-right:6px', text: nome + ': ' + nv.filter((r) => r.desfecho === nome).length })));
 });
 
 /* ---------- auxiliares de gráfico e detalhe ---------- */
