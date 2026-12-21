@@ -253,6 +253,8 @@ html,body{margin:0;background:#fff;color:#000315;font-family:Montserrat,system-u
       <button type="button" class="wk-btn" role="tab" id="tab-atas" data-tab="atas" aria-pressed="false">Atas da weekly</button>
     </div>
 
+    <div class="wk-row" data-draw="filtroCom" aria-label="Filtrar por comercial"></div>
+
     <div id="painel-andamento" class="wk-col">
       <div class="wk-row" data-draw="filtroChip"></div>
       <p class="wk-muted">Ordenados por risco: atrasados, prazo mais perto e mais dias úteis sem comentário. Clique num número dos cards para filtrar e no projeto para abrir no Teamwork.</p>
@@ -455,7 +457,7 @@ dash.calc('geral', {
 /* ---------- estado e navegação ---------- */
 const W = window.WK = window.WK || { sup: null, com: null, tab: 'andamento', boot: false };
 const slug = (s) => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const DRAWS = ['crumb','timeTitulo','timeSub','pessoas','filtroChip','timeProj','timeConc','ataComercial','atasLista'];
+const DRAWS = ['crumb','timeTitulo','timeSub','pessoas','filtroCom','filtroChip','timeProj','timeConc','ataComercial','atasLista'];
 
 function aplicar() {
   document.querySelectorAll('#inicio').forEach((s) => { s.hidden = !!W.sup; });
@@ -467,12 +469,12 @@ function aplicar() {
   document.querySelectorAll('#nav-inicio').forEach((b) => b.classList.toggle('on', !W.sup));
   DRAWS.forEach((n) => dash.draw(n));
 }
-window.WK.ir = (sup, com, filtro) => {
+window.WK.ir = (sup, com, filtro, ficar) => {
   W.sup = sup || null; W.com = com || null; W.filtro = filtro || null;
   if (filtro) W.tab = 'andamento';
   dash.setLink(W.sup ? 'time-' + slug(W.sup) + (W.com ? '--' + slug(W.com) : '') : 'inicio');
   aplicar();
-  document.querySelectorAll('#topo').forEach((e) => e.scrollIntoView({ block: 'start' }));
+  if (!ficar) document.querySelectorAll('#topo').forEach((e) => e.scrollIntoView({ block: 'start' }));
 };
 document.querySelectorAll('#nav-inicio').forEach((b) => b.addEventListener('click', () => window.WK.ir(null, null)));
 document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => { W.tab = b.dataset.tab; aplicar(); }));
@@ -667,6 +669,23 @@ dash.draw('timeProj', (tb) => {
       E('td', { text: r.analista || '—' }),
       E('td', { cls: 'res', text: r.resumo || '' }));
   }));
+});
+
+dash.draw('filtroCom', (el) => {
+  if (!W.sup) { el.replaceChildren(); return; }
+  const d = dash.data('resumo_pessoas');
+  let nomes;
+  if (W.sup === 'Sem time' || (d.status === 'ok' && !d.data.some((r) => r.supervisor === W.sup && r.papel === 'Comercial'))) {
+    const p = dash.data('projetos');
+    if (p.status !== 'ok') { el.replaceChildren(); return; }
+    nomes = d3.rollups(p.data.filter((x) => x.supervisor === W.sup), (v) => v.length, (x) => x.comercial_teamwork || 'Não identificado').sort((a, b) => b[1] - a[1]).map((x) => x[0]);
+  } else {
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    nomes = d.data.filter((r) => r.supervisor === W.sup).sort((a, b) => (a.papel === 'Supervisor') - (b.papel === 'Supervisor') || b.abertos - a.abertos).map((r) => r.comercial);
+  }
+  const chip = (txt, nome) => E('button', { type: 'button', cls: 'wk-btn' + ((W.com || null) === nome ? ' on' : ''), text: txt,
+    click: () => window.WK.ir(W.sup, nome, W.tab === 'andamento' ? W.filtro : null, true) });
+  el.replaceChildren(E('span', { cls: 'wk-muted', text: 'Comercial:' }), chip('Time todo', null), ...nomes.map((n) => chip(n, n)));
 });
 
 dash.draw('filtroChip', (el) => {
