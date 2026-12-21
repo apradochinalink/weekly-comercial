@@ -309,7 +309,6 @@
             <th data-field="data_analise">Análise</th>
             <th data-field="observacao">Linha de recuperação</th>
             <th data-field="simulacao">Simulação</th>
-            <th data-field="sourcing_task">Sourcing Task</th>
           </tr></thead>
           <tbody data-draw="timeConc"></tbody>
         </table>
@@ -730,24 +729,23 @@ dash.draw('filtroChip', (el) => {
 
 dash.draw('timeConc', (tb) => {
   if (!W.sup) { tb.replaceChildren(); return; }
-  if (dash.data('viabilidade').status === 'error') { tb.replaceChildren(E('tr', {}, E('td', { colspan: 10, cls: 'wk-empty', text: 'Não foi possível carregar a fila de viabilidade.' }))); return; }
+  if (dash.data('viabilidade').status === 'error') { tb.replaceChildren(E('tr', {}, E('td', { colspan: 9, cls: 'wk-empty', text: 'Não foi possível carregar a fila de viabilidade.' }))); return; }
   const c = dash.data('concluidos');
   if (c.status !== 'ok') { tb.replaceChildren(); return; }
   const rows = W.sup === 'Sem time' ? c.data.filter((r) => !r.supervisor) : c.data.filter((r) => r.supervisor === W.sup && (!W.com || r.comercial === W.com));
-  if (!rows.length) { tb.replaceChildren(E('tr', {}, E('td', { colspan: 10, cls: 'wk-empty', text: 'Nenhuma simulação publicada ligada a este filtro.' }))); return; }
+  if (!rows.length) { tb.replaceChildren(E('tr', {}, E('td', { colspan: 9, cls: 'wk-empty', text: 'Nenhuma simulação publicada ligada a este filtro.' }))); return; }
   tb.replaceChildren(...rows.map((r) => {
     const v = r.veredito === 'Viável' ? 'ok' : r.veredito === 'Não Viável' ? 'bad' : '';
     const ls = url(r.link_simulacao), la = url(r.link_analise);
     const st = /^\d+$/.test(r.sourcing_task) ? r.sourcing_task : '';
     return E('tr', { 'data-key': r.simulacao },
-      E('td', { text: r.cliente }), E('td', { cls: 'res', text: r.produto }), E('td', { text: r.comercial || '—' }),
+      E('td', {}, st ? E('a', { href: 'https://project.chinalinktrading.com/app/tasks/' + st, target: '_blank', rel: 'noopener', title: 'Abrir a Sourcing Task no CLP', text: r.cliente }) : r.cliente), E('td', { cls: 'res', text: r.produto }), E('td', { text: r.comercial || '—' }),
       E('td', {}, E('span', { cls: 'wk-pill ' + v, text: r.veredito || '—' })),
       E('td', {}, r.desfecho ? E('span', { cls: 'wk-pill ' + COR_DESFECHO[r.desfecho], text: r.desfecho }) : '—'),
       E('td', { text: r.referencia || '—' }),
       E('td', {}, la ? E('a', { href: la, target: '_blank', rel: 'noopener', text: r.data_analise || 'abrir' }) : (r.data_analise || '—')),
       E('td', { cls: 'res', text: r.observacao || (r.desfecho ? 'A fila não trouxe ajuste sugerido.' : '') }),
-      E('td', {}, ls ? E('a', { href: ls, target: '_blank', rel: 'noopener', text: r.simulacao }) : r.simulacao),
-      E('td', {}, st ? E('a', { href: 'https://project.chinalinktrading.com/app/tasks/' + st, target: '_blank', rel: 'noopener', text: st }) : '—'));
+      E('td', {}, ls ? E('a', { href: ls, target: '_blank', rel: 'noopener', text: r.simulacao }) : r.simulacao));
   }));
 });
 
