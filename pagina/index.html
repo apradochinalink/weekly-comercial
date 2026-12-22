@@ -150,7 +150,7 @@
 #dash-root .wk-ae b.no{color:var(--cl-vermelho)}#dash-root .wk-ae b.sim{color:var(--cl-ok)}
 #dash-root .cl-noite .wk-ae b.no{color:#FF6B66}#dash-root .cl-noite .wk-ae b.sim{color:#5FD08F}
 #dash-root .wk-lista .wk-ae .sub2{display:block;font-size:13px;color:var(--cl-texto-2)}
-@media(max-width:700px){#dash-root #tabela-concluidos th,#dash-root #tabela-concluidos td{padding:6px 4px;white-space:normal}#dash-root .wk-ae{white-space:normal}#dash-root #tabela-concluidos :is(th,td):nth-child(2),#dash-root #tabela-concluidos :is(th,td):nth-child(5){display:none}}
+@media(max-width:700px){#dash-root #tabela-concluidos th,#dash-root #tabela-concluidos td{padding:6px 4px;white-space:normal}#dash-root .wk-ae{white-space:normal}#dash-root #tabela-concluidos :is(th,td):nth-child(2){display:none}}
 #dash-root .wk-click{cursor:pointer}
 #dash-root .wk-click:hover{outline:2px solid var(--cl-texto-2);outline-offset:-2px}
 #dash-root .wk-click:focus-visible{outline:2px solid var(--cl-vermelho);outline-offset:-2px}
@@ -158,7 +158,7 @@
 #dash-root .wk-lista{display:flex;flex-direction:column;gap:8px}
 #dash-root .wk-lista .topo{display:flex;justify-content:space-between;align-items:center;gap:12px}
 #dash-root .wk-lista table{min-width:0}
-@media(max-width:700px){#dash-root .wk-lista :is(th,td):nth-child(n+3){display:none}}
+@media(max-width:700px){#dash-root .wk-lista :is(th,td):nth-child(n+3):not(:last-child){display:none}}
 #dash-root .wk-pill{font-size:12px}
 #dash-root .wk-muted{font-size:13.5px}
 #dash-root .wk-tbl .sub2{display:block;color:var(--cl-texto-2);margin-top:3px;font-size:13px}
@@ -425,8 +425,9 @@ function base100(custo, ref) {
 dash.calc('concluidos', {
   title: 'Concluídos da fila de viabilidade',
   description: 'Simulações publicadas, ligadas ao comercial pela coluna comercial da fila de viabilidade (ou, se vazia, pela Sourcing Task aberta) e ao time pelo mapa dos times.',
-  inputs: ['viabilidade', 'projetos', 'times'],
-  fn: (viabilidade, projetos, times) => {
+  inputs: ['viabilidade', 'projetos', 'times', 'pdfs'],
+  fn: (viabilidade, projetos, times, pdfs) => {
+    const pdf = new Map(pdfs.map((x) => [String(x.simulacao), String(x.arquivo_id)]));
     const byId = new Map(projetos.map((p) => [String(p.id), p]));
     const key = (s) => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
     const alias = new Map();
@@ -435,7 +436,7 @@ dash.calc('concluidos', {
     return viabilidade.filter((v) => v.status === 'Publicada').map((v) => {
       const f = alias.get(key(v.comercial));
       const p = f ? { comercial: f.comercial, supervisor: f.supervisor, carteira: f.carteira } : byId.get(String(v.sourcing_task || ''));
-      return { simulacao: String(v.simulacao), cliente: v.cliente, produto: v.produto, veredito: v.veredito || '', referencia: v.referencia || '',
+      return { simulacao: String(v.simulacao), pdf: pdf.get(String(v.simulacao)) || '', cliente: v.cliente, produto: v.produto, veredito: v.veredito || '', referencia: v.referencia || '',
         data_analise: v.data_analise || '', entrega_100: base100(v.custo_nacionalizado_brl, v.referencia === 'Alvo do cliente' ? v.target_brl : v.referencia === 'Preço de mercado' ? v.mercado_brl : ''), desfecho: desfecho(v.veredito, v.observacao, v.volta_ao_sourcing), observacao: v.observacao || '', volta_ao_sourcing: v.volta_ao_sourcing || '', sourcing_task: v.sourcing_task || '',
         link_simulacao: v.link_simulacao, link_analise: v.link_analise || '',
         comercial: p && p.comercial ? p.comercial : '', supervisor: p && p.comercial ? p.supervisor : '', carteira: p && p.comercial ? p.carteira : '' };
@@ -785,7 +786,7 @@ dash.draw('timeConc', (tb) => {
       E('td', { text: r.comercial || '—' }),
       E('td', {}, E('span', { cls: 'wk-pill ' + v, text: r.veredito || '—' }), r.desfecho ? E('span', { cls: 'sub2', text: r.desfecho }) : null),
       E('td', {}, comparado(r)),
-      E('td', {}, la ? E('a', { href: la, target: '_blank', rel: 'noopener', text: r.data_analise || 'abrir' }) : (r.data_analise || '—')));
+      E('td', {}, linkPdf(r) || '—', E('span', { cls: 'sub2', text: r.data_analise || '' })));
   }));
 });
 
@@ -843,9 +844,15 @@ function comparado(r) {
     E('b', { cls: m < 0 ? 'no' : 'sim', text: (m > 0 ? '+' : m < 0 ? '−' : '') + Math.abs(m) + '%' }), ' ' + ref,
     m < 0 && r.veredito === 'Viável' ? E('span', { cls: 'wk-pill warn', style: 'margin-left:6px', title: 'A fila diz Viável, mas o custo está acima do ' + ref + '. Conferir antes de apresentar.', text: 'conferir' }) : null);
 }
-const listaSim = (el, chave, titulo, rs) => abrirLista(el, chave, titulo, ['Cliente e produto', 'Comercial', 'Situação', 'Margem'],
+/* PDF da análise, anexado na task pelo agente; abre no CLP (precisa estar logado). */
+function linkPdf(r, rotulo) {
+  const d = dash.data('pdfs');
+  const id = r.pdf || (d.status === 'ok' ? (d.data.find((x) => String(x.simulacao) === String(r.simulacao)) || {}).arquivo_id : '');
+  return /^\d+$/.test(String(id || '')) ? E('a', { cls: 'wk-nw', href: 'https://project.chinalinktrading.com/app/files/' + id, target: '_blank', rel: 'noopener', title: 'Abrir o PDF da análise de viabilidade', text: rotulo || '📄 Abrir PDF' }) : null;
+}
+const listaSim = (el, chave, titulo, rs) => abrirLista(el, chave, titulo, ['Cliente e produto', 'Comercial', 'Situação', 'Margem', 'Análise'],
   rs.map((r) => [E('span', {}, /^\d+$/.test(r.sourcing_task) ? lk('https://project.chinalinktrading.com/app/tasks/' + r.sourcing_task, r.cliente) : lk(r.link_simulacao, r.cliente), E('br'), r.produto || ''),
-    r.comercial || '—', [r.veredito || r.status || '—', r.desfecho].filter(Boolean).join(' · '), comparado(r)]));
+    r.comercial || '—', [r.veredito || r.status || '—', r.desfecho].filter(Boolean).join(' · '), comparado(r), linkPdf(r) || '—']));
 
 function detalhe(r, n) {
   const lk = url(r.link), dp = r.dias_para_prazo;

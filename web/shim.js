@@ -6,6 +6,7 @@
     atribuicoes: ['atribuicoes_comercial.csv', 'csv'],
     times: ['times_comercial.csv', 'csv'],
     viabilidade: ['viabilidade.csv', 'csv'],
+    pdfs: ['pdfs.csv', 'csv'],
     atas: ['atas.json', 'json'],
   };
   const ds = {}, calcs = {}, drawers = {}, listeners = [], cache = {};
