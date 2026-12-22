@@ -9,7 +9,7 @@
   --font-anthropic-sans:var(--cl-corpo);--font-anthropic-serif:var(--cl-display);--color-bg:var(--cl-suave);--color-panel:var(--cl-painel);--color-fg:var(--cl-texto);--color-fg-muted:var(--cl-texto-2);--color-border-line:var(--cl-linha);--color-bad:var(--cl-mau);--color-ok:var(--cl-ok);
   background:var(--cl-bg);color:var(--cl-texto);font-family:var(--cl-corpo);padding-block:0 var(--cds-pad-xl);min-height:100%}
 #dash-root .cl.cl-noite{--cl-bg:#00062A;--cl-painel:#000C54;--cl-suave:#000F68;--cl-linha:#0018A7;--cl-texto:#FFFFFF;--cl-texto-2:#AABEE6;--cl-titulo:#FFFFFF;--cl-mau:#EF394E;--cl-ok:#8EA8DE;--cl-faixa-grade:rgba(198,212,239,.10);color-scheme:dark}
-#dash-root .cl-in{max-width:1320px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#dash-root .cl-in{max-width:1760px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 #dash-root .cl-faixa{position:relative;background-color:var(--cl-faixa);color:var(--cl-faixa-texto);background-image:linear-gradient(var(--cl-faixa-grade) 1px,transparent 1px),linear-gradient(90deg,var(--cl-faixa-grade) 1px,transparent 1px);background-size:28px 28px}
 #dash-root .cl-faixa .cl-in{padding-block:var(--cds-pad-xl) var(--cds-pad-lg);display:flex;flex-direction:column;gap:var(--cds-gap-sm)}
 #dash-root .cl-etiqueta{align-self:flex-start;border:1px solid var(--cl-faixa-2);color:var(--cl-faixa-2);border-radius:999px;padding:2px 12px;font-size:var(--cds-font-size-caption);font-weight:500;letter-spacing:.02em}
@@ -70,8 +70,8 @@
 #dash-root .wk-big b{font-family:var(--cl-display);font-weight:900;font-size:2rem;line-height:1.05;color:var(--cl-titulo)}
 #dash-root .wk-big span{color:var(--cl-texto-2);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
 #dash-root .wk-tabs{border-bottom:2px solid var(--cl-linha);padding-bottom:var(--cds-gap-sm)}
-#dash-root .wk-tbl{overflow:auto;max-height:38rem;border:1px solid var(--cl-linha);background:var(--cl-painel)}
-#dash-root .wk-tbl table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:820px}
+#dash-root .wk-tbl{overflow:auto;max-height:75vh;border:1px solid var(--cl-linha);background:var(--cl-painel)}
+#dash-root .wk-tbl table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.45;min-width:680px}
 #dash-root .wk-tbl th{position:sticky;top:0;background:var(--cl-azul);color:#fff;text-align:left;font-weight:700;padding:8px 10px;white-space:nowrap;z-index:1}
 #dash-root .cl-noite .wk-tbl th{background:#0018A7}
 #dash-root .wk-tbl td{padding:8px 10px;border-bottom:1px solid var(--cl-linha);vertical-align:top}
@@ -150,6 +150,22 @@
 #dash-root .wk-ae b.no{color:var(--cl-vermelho)}
 #dash-root .cl-noite .wk-ae b.no{color:#FF6B66}
 @media(max-width:700px){#dash-root #tabela-concluidos th,#dash-root #tabela-concluidos td{padding:6px 4px;white-space:normal}#dash-root .wk-ae{white-space:normal}#dash-root #tabela-concluidos :is(th,td):nth-child(2),#dash-root #tabela-concluidos :is(th,td):nth-child(5){display:none}}
+#dash-root .wk-click{cursor:pointer}
+#dash-root .wk-click:hover{outline:2px solid var(--cl-texto-2);outline-offset:-2px}
+#dash-root .wk-click:focus-visible{outline:2px solid var(--cl-vermelho);outline-offset:-2px}
+#dash-root button.wk-click{background:none;border:0;padding:0;font:inherit;color:inherit}
+#dash-root .wk-lista{display:flex;flex-direction:column;gap:8px}
+#dash-root .wk-lista .topo{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#dash-root .wk-lista table{min-width:0}
+@media(max-width:700px){#dash-root .wk-lista :is(th,td):nth-child(n+3){display:none}}
+#dash-root .wk-pill{font-size:12px}
+#dash-root .wk-muted{font-size:13.5px}
+#dash-root .wk-tbl .sub2{display:block;color:var(--cl-texto-2);margin-top:3px;font-size:13px}
+#dash-root #tabela-andamento td:first-child{width:22%}
+#dash-root #tabela-andamento .res{width:40%;min-width:16rem;max-width:none}
+#dash-root #tabela-andamento .res div{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+#dash-root .wk-nw{white-space:nowrap}
+@media(max-width:900px){#dash-root #tabela-andamento{min-width:0}#dash-root #tabela-andamento :is(th,td):nth-child(2),#dash-root #tabela-andamento :is(th,td):nth-child(4),#dash-root #tabela-andamento :is(th,td):nth-child(5),#dash-root #tabela-andamento :is(th,td):nth-child(6){display:none}}
 #dash-root .wk-tbl tr.clk{cursor:pointer}
 #dash-root .wk-tbl tr.clk:focus-visible{outline:2px solid var(--cl-vermelho);outline-offset:-2px}
 #dash-root .wk-tbl tr.det td{background:var(--cl-suave);border-bottom:2px solid var(--cl-azul)}
@@ -288,15 +304,11 @@
       <div class="wk-tbl">
         <table data-source="projetos" data-row-key="id" id="tabela-andamento">
           <thead><tr>
-            <th data-field="tarefa">Projeto</th>
-            <th data-field="comercial">Comercial</th>
+            <th data-field="tarefa">Projeto e comercial</th>
             <th data-field="coluna">Etapa</th>
             <th data-field="prazo">Prazo</th>
-            <th data-field="situacao">Situação</th>
-            <th data-field="dias_aberto">Dias em aberto</th>
-            <th data-field="dias_uteis_sem_coment">Sem atualização (dias úteis)</th>
+            <th data-field="dias_uteis_sem_coment">Parado</th>
             <th data-field="aguardando">Aguardando</th>
-            <th data-field="analista">Analista</th>
             <th data-field="resumo">Último resumo</th>
           </tr></thead>
           <tbody data-draw="timeProj"></tbody>
@@ -523,6 +535,7 @@ window.WK.ir = (sup, com, filtro) => {
   const antes = mudouTime ? 0 : time.getBoundingClientRect().top;
   W.sup = sup || null; W.com = com || null; W.filtro = filtro || null;
   if (filtro) W.tab = 'andamento';
+  document.querySelectorAll('.wk-lista').forEach((x) => x.remove());
   dash.setLink(W.sup ? 'time-' + slug(W.sup) + (W.com ? '--' + slug(W.com) : '') : 'inicio');
   aplicar();
   /* Rolagem: filtro leva à lista filtrada; trocar de time abre no começo do time; dentro do time a tela não sai do lugar. */
@@ -648,7 +661,12 @@ dash.draw('filaResumo', (el) => {
   const d = dash.data('fila_resumo');
   if (d.status !== 'ok' || !d.data.length) { el.replaceChildren(); return; }
   const r = d.data[0];
-  const it = (f, rot) => E('div', {}, E('b', { 'data-source': 'fila_resumo', 'data-field': f, 'data-row': '0', text: String(r[f]) }), E('span', { text: rot }));
+  const c = dash.data('concluidos'), v = dash.data('viabilidade');
+  const FL = { publicadas: () => c.data, viaveis: () => c.data.filter((x) => x.veredito === 'Viável'), nao_viaveis: () => c.data.filter((x) => x.veredito === 'Não Viável'),
+    ligadas: () => c.data.filter((x) => x.supervisor), sem_time: () => c.data.filter((x) => !x.supervisor),
+    aguardando: () => v.data.filter((x) => x.status === 'Aguardando Process'), retidas: () => v.data.filter((x) => x.status === 'Retida') };
+  const it = (f, rot) => clic(E('div', {}, E('b', { 'data-source': 'fila_resumo', 'data-field': f, 'data-row': '0', text: String(r[f]) }), E('span', { text: rot })),
+    () => { if (c.status === 'ok') listaSim(el, f, 'Simulações: ' + rot, FL[f]()); }, 'Ver a lista: ' + rot);
   el.replaceChildren(it('publicadas', 'publicadas'), it('viaveis', 'viáveis'), it('nao_viaveis', 'não viáveis'),
     it('ligadas', 'publicadas ligadas a um time'), it('sem_time', 'publicadas sem comercial identificado'),
     it('aguardando', 'aguardando a Process'), it('retidas', 'retidas'));
@@ -703,28 +721,25 @@ dash.draw('pessoas', (el) => {
 const ordem = (a, b) => (b.situacao === 'Atrasada') - (a.situacao === 'Atrasada') || (a.dias_para_prazo ?? 999) - (b.dias_para_prazo ?? 999) || (b.dias_uteis_sem_coment ?? 0) - (a.dias_uteis_sem_coment ?? 0);
 dash.draw('timeProj', (tb) => {
   if (!W.sup) { tb.replaceChildren(); return; }
-  if (dash.data('tarefas').status === 'error') { tb.replaceChildren(E('tr', {}, E('td', { colspan: 10, cls: 'wk-empty', text: 'Não foi possível carregar os projetos.' }))); return; }
+  if (dash.data('tarefas').status === 'error') { tb.replaceChildren(E('tr', {}, E('td', { colspan: 6, cls: 'wk-empty', text: 'Não foi possível carregar os projetos.' }))); return; }
   const p = dash.data('projetos');
   if (p.status !== 'ok') { tb.replaceChildren(); return; }
   const semEq = (r) => !r.comercial || W.sup === 'Sem time';
   const FT = { atrasados: (r) => r.situacao === 'Atrasada', review: (r) => r.coluna === 'Review', aguard_comercial: (r) => r.aguardando === 'comercial', sem_coment5: (r) => (r.dias_uteis_sem_coment ?? 0) > 5 };
   const rows = p.data.filter((r) => r.supervisor === W.sup && (!W.com || r.comercial === W.com || (semEq(r) && r.comercial_teamwork === W.com)) && (!W.filtro || FT[W.filtro](r))).sort(ordem);
-  if (!rows.length) { tb.replaceChildren(E('tr', {}, E('td', { colspan: 10, cls: 'wk-empty', text: 'Nenhum projeto aberto.' }))); return; }
+  if (!rows.length) { tb.replaceChildren(E('tr', {}, E('td', { colspan: 6, cls: 'wk-empty', text: 'Nenhum projeto aberto.' }))); return; }
   tb.replaceChildren(...rows.flatMap((r) => {
     const sit = r.situacao === 'Atrasada' ? 'bad' : r.situacao === 'Em prazo' ? 'ok' : 'warn';
     const lk = url(r.link);
     const tr = E('tr', { 'data-key': r.id },
-      E('td', {}, lk ? E('a', { href: lk, target: '_blank', rel: 'noopener', text: r.tarefa }) : r.tarefa),
-      E('td', {}, r.comercial || r.comercial_teamwork || '—', r.origem_comercial && r.origem_comercial !== 'Teamwork' ? E('span', { cls: 'wk-pill', style: 'margin-left:6px', title: r.origem_comercial === 'Fila de viabilidade' ? 'Comercial informado na fila de viabilidade (GitHub)' : 'Comercial identificado pela interação na task', text: r.origem_comercial.toLowerCase() }) : null),
+      E('td', {}, lk ? E('a', { href: lk, target: '_blank', rel: 'noopener', text: r.tarefa }) : r.tarefa,
+        E('span', { cls: 'sub2' }, r.comercial || r.comercial_teamwork || '—', r.origem_comercial && r.origem_comercial !== 'Teamwork' ? E('span', { cls: 'wk-pill', style: 'margin-left:6px', title: r.origem_comercial === 'Fila de viabilidade' ? 'Comercial informado na fila de viabilidade (GitHub)' : 'Comercial identificado pela interação na task', text: r.origem_comercial.toLowerCase() }) : null)),
       E('td', { text: r.coluna || '—' }),
-      E('td', { text: br(r.prazo) }),
-      E('td', {}, E('span', { cls: 'wk-pill ' + sit, text: r.situacao || '—' })),
-      E('td', { text: r.dias_aberto ?? '—' }),
-      E('td', {}, semAtu(r)),
-      E('td', { text: r.aguardando ? r.aguardando[0].toUpperCase() + r.aguardando.slice(1) : '—' }),
-      E('td', { text: r.analista || '—' }),
-      E('td', { cls: 'res', text: r.resumo || '' }));
-    return linha(tr, r, 10);
+      E('td', { cls: 'wk-nw' }, br(r.prazo), E('span', { cls: 'sub2' }, E('span', { cls: 'wk-pill ' + sit, text: r.situacao || '—' }))),
+      E('td', { cls: 'wk-nw' }, semAtu(r), E('span', { cls: 'sub2', text: r.dias_aberto == null ? '' : 'aberto há ' + r.dias_aberto + ' d' })),
+      E('td', {}, r.aguardando ? r.aguardando[0].toUpperCase() + r.aguardando.slice(1) : '—', E('span', { cls: 'sub2', text: r.analista || '' })),
+      E('td', { cls: 'res' }, E('div', { title: r.resumo || '', text: r.resumo || '' })));
+    return linha(tr, r, 6);
   }));
 });
 
@@ -796,7 +811,34 @@ const nomeTime = (s) => (s === 'Sem time' ? 'Sem time definido' : 'Time ' + s.sp
 const semAtu = (r) => (r.dias_uteis_sem_coment == null ? '—' : E('span', { cls: 'wk-pill' + (isSa(r) ? ' warn' : ''), text: r.dias_uteis_sem_coment + ' du' }));
 const barra = (segs, total, w) => E('div', { cls: 'wk-bar', role: 'img', style: 'width:' + w + '%', 'aria-label': segs.map(([c, n, t]) => n + ' ' + t).join(', ') + ' de ' + total },
   ...segs.map(([c, n, t]) => (n ? E('i', { cls: c, title: n + ' ' + t, style: 'width:' + (n / total * 100) + '%' }) : null)));
-const tile = (cls, n, rot, sub) => E('div', { cls: 't ' + cls }, E('b', { text: String(n) }), E('span', { text: rot }), sub ? E('small', { text: sub }) : null);
+const tile = (cls, n, rot, sub, fn) => { const t = E('div', { cls: 't ' + cls }, E('b', { text: String(n) }), E('span', { text: rot }), sub ? E('small', { text: sub }) : null); return fn ? clic(t, fn, 'Ver a lista: ' + rot) : t; };
+
+/* ---------- tudo que é número abre a lista logo abaixo ---------- */
+function clic(no, fn, titulo) {
+  no.classList.add('wk-click'); no.setAttribute('role', 'button'); no.setAttribute('tabindex', '0');
+  if (titulo) no.setAttribute('title', titulo);
+  no.addEventListener('click', (ev) => { ev.stopPropagation(); fn(); });
+  no.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); fn(); } });
+  return no;
+}
+const lk = (href, text) => (url(href) ? E('a', { href, target: '_blank', rel: 'noopener', text }) : text);
+function abrirLista(el, chave, titulo, cab, linhas) {
+  const velha = el.nextElementSibling && el.nextElementSibling.classList.contains('wk-lista') ? el.nextElementSibling : null;
+  const mesma = velha && velha.dataset.k === chave;
+  if (velha) velha.remove();
+  if (mesma) return;
+  const box = E('div', { cls: 'wk-lista', 'data-k': chave },
+    E('div', { cls: 'topo' }, E('h3', { text: titulo + ' (' + linhas.length + ')' }), E('button', { type: 'button', cls: 'wk-btn', text: 'Fechar ✕', click: () => box.remove() })),
+    linhas.length ? E('div', { cls: 'wk-tbl' }, E('table', {}, E('thead', {}, E('tr', {}, ...cab.map((c) => E('th', { text: c })))),
+      E('tbody', {}, ...linhas.map((l) => E('tr', {}, ...l.map((c) => E('td', {}, c))))))) : E('p', { cls: 'wk-empty', text: 'Nenhum item nesta lista.' }));
+  el.after(box);
+  box.scrollIntoView({ block: 'nearest' });
+}
+const listaProj = (el, chave, titulo, ps) => abrirLista(el, chave, titulo, ['Projeto', 'Comercial', 'Etapa', 'Prazo', 'Sem atualização'],
+  [...ps].sort(ordem).map((r) => [lk(r.link, r.tarefa), r.comercial || r.comercial_teamwork || '—', r.coluna || '—', br(r.prazo), r.dias_uteis_sem_coment == null ? '—' : r.dias_uteis_sem_coment + ' du']));
+const listaSim = (el, chave, titulo, rs) => abrirLista(el, chave, titulo, ['Cliente e produto', 'Comercial', 'Situação', 'Entrega p/ 100 da referência'],
+  rs.map((r) => [E('span', {}, /^\d+$/.test(r.sourcing_task) ? lk('https://project.chinalinktrading.com/app/tasks/' + r.sourcing_task, r.cliente) : lk(r.link_simulacao, r.cliente), E('br'), r.produto || ''),
+    r.comercial || '—', [r.veredito || r.status || '—', r.desfecho].filter(Boolean).join(' · '), r.entrega_100 == null ? '—' : String(r.entrega_100)]));
 
 function detalhe(r, n) {
   const lk = url(r.link), dp = r.dias_para_prazo;
@@ -823,10 +865,13 @@ dash.draw('kpiGeral', (el) => {
   tirarSkel(el);
   const g = dash.data('geral');
   if (g.status !== 'ok' || !g.data.length) { el.replaceChildren(); return; }
-  const r = g.data[0];
-  el.replaceChildren(tile('', r.abertos, 'projetos abertos', 'no board de Sourcing'), tile('bad', r.atrasados, 'atrasados', 'prazo vencido no board'),
-    tile('warn', r.sem_coment5, 'sem atualização', 'sem comentário há mais de 5 dias úteis'), tile('warn', r.aguard_comercial, 'aguardando o comercial', 'precisam de resposta'),
-    tile('', r.sem_time, 'sem time definido', 'redistribuir na weekly'));
+  const r = g.data[0], p = dash.data('projetos');
+  const ver = (chave, titulo, f) => () => { if (p.status === 'ok') listaProj(el, chave, titulo, p.data.filter(f)); };
+  el.replaceChildren(tile('', r.abertos, 'projetos abertos', 'no board de Sourcing', ver('ab', 'Projetos abertos', () => true)),
+    tile('bad', r.atrasados, 'atrasados', 'prazo vencido no board', ver('at', 'Atrasados', isAt)),
+    tile('warn', r.sem_coment5, 'sem atualização', 'sem comentário há mais de 5 dias úteis', ver('sa', 'Sem atualização', isSa)),
+    tile('warn', r.aguard_comercial, 'aguardando o comercial', 'precisam de resposta', ver('ag', 'Aguardando o comercial', isAg)),
+    tile('', r.sem_time, 'sem time definido', 'redistribuir na weekly', ver('st', 'Sem time definido', (x) => x.supervisor === 'Sem time')));
 });
 
 dash.draw('graficoTimes', (el) => {
@@ -865,18 +910,21 @@ dash.draw('acoesHoje', (el) => {
     card('', retidas, 'Simulações retidas', 'Decidir se voltam ao Sourcing ou encerram.', [E('button', { type: 'button', cls: 'wk-btn pri', text: 'Ver fila de viabilidade', click: () => { const e = document.querySelector('#fila'); if (e) e.scrollIntoView({ block: 'start' }); } })]));
 });
 
+const daEtapa = (ps, i) => ps.filter((x) => ETAPAS[i][1].includes(x.coluna));
 function etapasHorizontal(el, ps) {
   const e = porEtapa(ps), max = Math.max(1, ...e.map((x) => x[1]));
-  el.replaceChildren(...e.map(([nome, n], i) => E('div', { cls: 'wk-hb' }, E('span', { text: nome }), E('div', { cls: 'trk' }, E('i', { style: 'width:' + (n / max * 100) + '%;background:' + corEtapa(i) })), E('b', { text: String(n) }))));
+  el.replaceChildren(...e.map(([nome, n], i) => clic(E('div', { cls: 'wk-hb' }, E('span', { text: nome }), E('div', { cls: 'trk' }, E('i', { style: 'width:' + (n / max * 100) + '%;background:' + corEtapa(i) })), E('b', { text: String(n) })),
+    () => listaProj(el, 'e' + i, 'Etapa ' + nome, daEtapa(ps, i)))));
 }
 dash.draw('graficoEtapas', (el) => {
   tirarSkel(el);
   const p = dash.data('projetos');
   if (p.status !== 'ok') { el.replaceChildren(); return; }
   const e = porEtapa(p.data), max = Math.max(1, ...e.map((x) => x[1]));
+  const ver = (i) => () => listaProj(el, 'e' + i, 'Etapa ' + ETAPAS[i][0], daEtapa(p.data, i));
   el.replaceChildren(
-    E('div', { cls: 'wk-colchart', role: 'img', 'aria-label': e.map(([n, v]) => n + ': ' + v).join('; ') }, ...e.map(([nome, n], i) => E('div', {}, E('span', { text: String(n) }), E('i', { style: 'height:' + Math.round(n / max * 140) + 'px;background:' + corEtapa(i) })))),
-    E('div', { cls: 'wk-collab' }, ...e.map(([nome]) => E('span', { text: nome }))));
+    E('div', { cls: 'wk-colchart', role: 'group', 'aria-label': e.map(([n, v]) => n + ': ' + v).join('; ') }, ...e.map(([nome, n], i) => clic(E('div', {}, E('span', { text: String(n) }), E('i', { style: 'height:' + Math.round(n / max * 140) + 'px;background:' + corEtapa(i) })), ver(i), nome))),
+    E('div', { cls: 'wk-collab' }, ...e.map(([nome], i) => clic(E('span', { text: nome }), ver(i)))));
 });
 
 dash.draw('rankPend', (el) => {
@@ -886,7 +934,8 @@ dash.draw('rankPend', (el) => {
   const m = new Map();
   for (const x of p.data.filter(isAg)) { const k = x.comercial || 'Sem comercial definido'; const o = m.get(k) || { n: 0, s: x.comercial ? x.supervisor : 'Sem time' }; o.n++; m.set(k, o); }
   const rows = [...m.entries()].sort((a, b) => b[1].n - a[1].n).slice(0, 8), max = Math.max(1, ...rows.map((x) => x[1].n));
-  el.replaceChildren(...rows.map(([nome, o]) => E('div', { cls: 'wk-hb' }, E('span', { text: nome }), E('div', { cls: 'trk' }, E('i', { cls: 'sg-ag', style: 'width:' + (o.n / max * 100) + '%' })), E('b', { text: String(o.n) }))));
+  el.replaceChildren(...rows.map(([nome, o]) => clic(E('div', { cls: 'wk-hb' }, E('span', { text: nome }), E('div', { cls: 'trk' }, E('i', { cls: 'sg-ag', style: 'width:' + (o.n / max * 100) + '%' })), E('b', { text: String(o.n) })),
+    () => listaProj(el, nome, 'Aguardando ' + nome, p.data.filter((x) => isAg(x) && (x.comercial || 'Sem comercial definido') === nome)))));
 });
 
 /* Situação de cada simulação publicada: viável hoje ou o que a linha de recuperação permite. */
@@ -894,6 +943,7 @@ const CAMINHOS = [['sg-vi', 'Viável', 'viáveis hoje'], ['sg-aj', 'Fecha com aj
 const contar = (rs) => CAMINHOS.map(([c, k, t]) => [c, rs.filter((r) => (k === 'Viável' ? r.veredito === 'Viável' : r.desfecho === k)).length, t]);
 const soma = (segs) => segs.reduce((t, x) => t + x[1], 0);
 const legCaminhos = () => E('div', { cls: 'wk-leg' }, ...CAMINHOS.map(([c, k]) => E('span', {}, E('i', { cls: c }), k)));
+const doCaminho = (rs, k) => rs.filter((r) => (k === 'Viável' ? r.veredito === 'Viável' : r.desfecho === k));
 const linhaCaminho = (nome, segs, max) => E('div', { cls: 'wk-hb', style: 'grid-template-columns:minmax(7rem,10rem) 1fr minmax(6rem,auto)' }, E('span', { text: nome }),
   barra(segs, soma(segs), soma(segs) / max * 100), E('b', { title: 'viáveis hoje + com ajuste, de ' + soma(segs), text: segs[0][1] + ' + ' + segs[1][1] + ' de ' + soma(segs) }));
 
@@ -907,7 +957,14 @@ dash.draw('filaCaminho', (el) => {
   el.replaceChildren(
     E('h3', { text: 'Não viável não é o fim: caminho para fechar' }),
     E('p', { cls: 'wk-cam' }, E('b', { text: String(vi) }), ' viáveis hoje (' + pct(vi) + ')  →  ', E('b', { text: String(vi + aj) }), ' com os ajustes (' + pct(vi + aj) + ')  →  ', E('b', { text: String(vi + aj + pa) }), ' contando as que fecham em parte (' + pct(vi + aj + pa) + ')'),
-    barra(segs, total, 100), legCaminhos(),
+    ...(() => {
+      const ver = (i) => () => listaSim(el, 'c' + i, CAMINHOS[i][1], doCaminho(c.data, CAMINHOS[i][1]));
+      const b = barra(segs, total, 100), l = legCaminhos();
+      b.setAttribute('role', 'group');
+      segs.map((x, i) => [x, i]).filter(([x]) => x[1]).forEach(([, i], n) => clic(b.children[n], ver(i)));
+      [...l.children].forEach((x, i) => clic(x, ver(i), 'Ver a lista: ' + CAMINHOS[i][1]));
+      return [b, l];
+    })(),
     E('p', { cls: 'wk-muted', text: 'Das ' + nv.length + ' não viáveis, ' + comLinha + ' têm linha de recuperação publicada: ' + aj + ' fecham com ajuste, ' + pa + ' fecham em parte, ' + vs + ' voltam ao Sourcing e ' + (comLinha - aj - pa - vs) + ' ficam com ação comercial. As outras ' + (nv.length - comLinha) + ' não têm linha. Ajustes dependem de confirmação do cliente ou da fábrica.' }));
 });
 
@@ -917,7 +974,7 @@ dash.draw('filaTimes', (el) => {
   if (c.status !== 'ok' || d.status !== 'ok') { el.replaceChildren(); return; }
   const rows = d.data.map((r) => [r.supervisor, contar(c.data.filter((x) => x.supervisor === r.supervisor))]).filter(([, g]) => soma(g));
   const max = Math.max(1, ...rows.map(([, g]) => soma(g)));
-  el.replaceChildren(E('h3', { text: 'Por time (viáveis hoje + com ajuste, de publicadas)' }), ...rows.map(([s, g]) => linhaCaminho(nomeTime(s), g, max)));
+  el.replaceChildren(E('h3', { text: 'Por time (viáveis hoje + com ajuste, de publicadas)' }), ...rows.map(([s, g]) => clic(linhaCaminho(nomeTime(s), g, max), () => listaSim(el, s, 'Publicadas: ' + nomeTime(s), c.data.filter((x) => x.supervisor === s)))));
 });
 
 /* ---------- página do time: resumo, gráficos e responder agora ---------- */
@@ -931,9 +988,10 @@ dash.draw('timeResumo', (el) => {
   tirarSkel(el);
   const ps = escopo();
   if (!ps) { el.replaceChildren(); return; }
-  el.replaceChildren(tile('', ps.length, 'projetos abertos', W.com || nomeTime(W.sup)), tile('bad', ps.filter(isAt).length, 'atrasados', 'prazo vencido no board'),
-    tile('warn', ps.filter(isSa).length, 'sem atualização', 'mais de 5 dias úteis sem comentário'), tile('warn', ps.filter(isAg).length, 'aguardando o comercial', 'precisam de resposta'),
-    tile('', ps.filter((x) => x.coluna === 'Review').length, 'em Review', ''));
+  const ver = (chave, titulo, f) => () => listaProj(el, chave, titulo, ps.filter(f));
+  el.replaceChildren(tile('', ps.length, 'projetos abertos', W.com || nomeTime(W.sup), ver('ab', 'Projetos abertos', () => true)), tile('bad', ps.filter(isAt).length, 'atrasados', 'prazo vencido no board', ver('at', 'Atrasados', isAt)),
+    tile('warn', ps.filter(isSa).length, 'sem atualização', 'mais de 5 dias úteis sem comentário', ver('sa', 'Sem atualização', isSa)), tile('warn', ps.filter(isAg).length, 'aguardando o comercial', 'precisam de resposta', ver('ag', 'Aguardando o comercial', isAg)),
+    tile('', ps.filter((x) => x.coluna === 'Review').length, 'em Review', '', ver('rv', 'Em Review', (x) => x.coluna === 'Review')));
 });
 dash.draw('timeEtapas', (el) => { tirarSkel(el); const ps = escopo(); if (!ps) { el.replaceChildren(); return; } etapasHorizontal(el, ps); });
 dash.draw('timeViab', (el) => {
@@ -943,7 +1001,7 @@ dash.draw('timeViab', (el) => {
   const rows = d.data.filter((r) => r.supervisor === W.sup && (!W.com || r.comercial === W.com)).map((r) => [r.comercial, contar(c.data.filter((x) => x.comercial === r.comercial))]).filter(([, g]) => soma(g));
   if (!rows.length) { el.replaceChildren(E('p', { cls: 'wk-empty', text: W.sup === 'Sem time' ? 'Concluídos sem comercial aparecem na visão geral.' : 'Nenhum concluído na fila de viabilidade.' })); return; }
   const max = Math.max(1, ...rows.map(([, g]) => soma(g)));
-  el.replaceChildren(legCaminhos(), E('p', { cls: 'wk-muted', text: 'Número: viáveis hoje + com ajuste, de publicadas.' }), ...rows.map(([n, g]) => linhaCaminho(n, g, max)));
+  el.replaceChildren(legCaminhos(), E('p', { cls: 'wk-muted', text: 'Número: viáveis hoje + com ajuste, de publicadas.' }), ...rows.map(([n, g]) => clic(linhaCaminho(n, g, max), () => listaSim(el, n, 'Publicadas: ' + n, c.data.filter((x) => x.comercial === n)))));
 });
 dash.draw('timeResp', (tb) => {
   if (!W.sup) { tb.replaceChildren(); return; }
