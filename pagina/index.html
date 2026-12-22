@@ -140,6 +140,15 @@
 #dash-root .wk-ac .t{font-weight:700;font-size:13px}
 #dash-root .wk-ac .d{font-size:12px;color:var(--cl-texto-2)}
 #dash-root .wk-ac .bt{display:flex;flex-wrap:wrap;gap:6px}
+#dash-root #tabela-concluidos{min-width:0}
+#dash-root #tabela-concluidos td:first-child{width:50%;overflow-wrap:anywhere}
+#dash-root #tabela-concluidos .sub2{display:block;color:var(--cl-texto-2);margin-top:2px}
+#dash-root #tabela-concluidos summary{cursor:pointer;font-weight:700;color:var(--cl-texto-2);margin-top:4px}
+#dash-root .wk-ae{white-space:nowrap}
+#dash-root .wk-ae b{font-size:16px}
+#dash-root .wk-ae b.no{color:var(--cl-vermelho)}
+#dash-root .cl-noite .wk-ae b.no{color:#FF6B66}
+@media(max-width:700px){#dash-root #tabela-concluidos th,#dash-root #tabela-concluidos td{padding:6px 4px;white-space:normal}#dash-root .wk-ae{white-space:normal}#dash-root #tabela-concluidos :is(th,td):nth-child(2),#dash-root #tabela-concluidos :is(th,td):nth-child(5){display:none}}
 #dash-root .wk-tbl tr.clk{cursor:pointer}
 #dash-root .wk-tbl tr.clk:focus-visible{outline:2px solid var(--cl-vermelho);outline-offset:-2px}
 #dash-root .wk-tbl tr.det td{background:var(--cl-suave);border-bottom:2px solid var(--cl-azul)}
@@ -217,7 +226,7 @@
       </div>
     </div>
 
-    </div></div></details>
+    </div></details>
 
     <div class="wk-col" id="sem-time">
       <div>
@@ -296,19 +305,16 @@
     <div id="painel-concluidos" class="wk-col" hidden>
       <p class="wk-muted">Simulações publicadas na fila de viabilidade cuja Sourcing Task está ligada a este time. Concluídos sem comercial identificado aparecem em "Sem time definido".</p>
       <p class="wk-muted">Após ajuste (só não viáveis, lido da linha de recuperação da fila): <b>Fecha com ajuste</b> de quantidade, regime ou FOB (depende de confirmar); <b>Fecha em parte</b> tirando itens; <b>Volta ao Sourcing</b> ou <b>Ação comercial</b> quando o ajuste não resolve.</p>
+      <p class="wk-muted"><b>Alvo × entrega</b>: quanto entregamos para cada 100 do alvo do cliente (ou do preço de mercado). Abaixo de 100, saiu mais barato que a referência. Com um item, vale por unidade; com vários, é a média do pedido.</p>
       <div data-draw="concResumo"></div>
       <div class="wk-tbl">
         <table data-source="concluidos" data-row-key="simulacao" id="tabela-concluidos">
           <thead><tr>
-            <th data-field="cliente">Cliente</th>
-            <th data-field="produto">Produto</th>
+            <th data-field="cliente">Cliente e produto</th>
             <th data-field="comercial">Comercial</th>
             <th data-field="veredito">Veredito</th>
-            <th data-field="desfecho">Após ajuste</th>
-            <th data-field="referencia">Referência</th>
+            <th data-field="entrega_100">Alvo × entrega</th>
             <th data-field="data_analise">Análise</th>
-            <th data-field="observacao">Linha de recuperação</th>
-            <th data-field="simulacao">Simulação</th>
           </tr></thead>
           <tbody data-draw="timeConc"></tbody>
         </table>
@@ -394,6 +400,13 @@ const desfecho = (veredito, obs, volta) => {
   return sim || /(pedir|negociar) FOB/i.test(p) ? 'Volta ao Sourcing' : 'Ação comercial';
 };
 
+/* Entrega para cada 100 da referência (alvo do cliente ou preço de mercado). Vale por unidade quando a simulação tem um item; com vários, é a média ponderada. */
+function base100(custo, ref) {
+  const n = (s) => Number(String(s || '').replace(/\./g, '').replace(',', '.'));
+  const c = n(custo), r = n(ref);
+  return c > 0 && r > 0 ? Math.round(c / r * 100) : null;
+}
+
 dash.calc('concluidos', {
   title: 'Concluídos da fila de viabilidade',
   description: 'Simulações publicadas, ligadas ao comercial pela coluna comercial da fila de viabilidade (ou, se vazia, pela Sourcing Task aberta) e ao time pelo mapa dos times.',
@@ -408,7 +421,7 @@ dash.calc('concluidos', {
       const f = alias.get(key(v.comercial));
       const p = f ? { comercial: f.comercial, supervisor: f.supervisor, carteira: f.carteira } : byId.get(String(v.sourcing_task || ''));
       return { simulacao: String(v.simulacao), cliente: v.cliente, produto: v.produto, veredito: v.veredito || '', referencia: v.referencia || '',
-        data_analise: v.data_analise || '', desfecho: desfecho(v.veredito, v.observacao, v.volta_ao_sourcing), observacao: v.observacao || '', volta_ao_sourcing: v.volta_ao_sourcing || '', sourcing_task: v.sourcing_task || '',
+        data_analise: v.data_analise || '', entrega_100: base100(v.custo_nacionalizado_brl, v.referencia === 'Alvo do cliente' ? v.target_brl : v.referencia === 'Preço de mercado' ? v.mercado_brl : ''), desfecho: desfecho(v.veredito, v.observacao, v.volta_ao_sourcing), observacao: v.observacao || '', volta_ao_sourcing: v.volta_ao_sourcing || '', sourcing_task: v.sourcing_task || '',
         link_simulacao: v.link_simulacao, link_analise: v.link_analise || '',
         comercial: p && p.comercial ? p.comercial : '', supervisor: p && p.comercial ? p.supervisor : '', carteira: p && p.comercial ? p.carteira : '' };
     });
@@ -502,12 +515,19 @@ function aplicar() {
   document.querySelectorAll('#nav-inicio').forEach((b) => b.classList.toggle('on', !W.sup));
   DRAWS.forEach((n) => dash.draw(n));
 }
-window.WK.ir = (sup, com, filtro, ficar) => {
+window.WK.ir = (sup, com, filtro) => {
+  const mudouTime = (sup || null) !== W.sup;
+  const time = document.querySelector('#time');
+  const antes = mudouTime ? 0 : time.getBoundingClientRect().top;
   W.sup = sup || null; W.com = com || null; W.filtro = filtro || null;
   if (filtro) W.tab = 'andamento';
   dash.setLink(W.sup ? 'time-' + slug(W.sup) + (W.com ? '--' + slug(W.com) : '') : 'inicio');
   aplicar();
-  if (!ficar) document.querySelectorAll('#topo').forEach((e) => e.scrollIntoView({ block: 'start' }));
+  /* Rolagem: filtro leva à lista filtrada; trocar de time abre no começo do time; dentro do time a tela não sai do lugar. */
+  const lista = filtro && document.querySelector('#painel-andamento');
+  if (lista) lista.scrollIntoView({ block: 'start' });
+  else if (mudouTime) (W.sup ? time : document.querySelector('#topo')).scrollIntoView({ block: 'start' });
+  else if (W.sup) window.scrollBy(0, time.getBoundingClientRect().top - antes);
 };
 document.querySelectorAll('#nav-inicio').forEach((b) => b.addEventListener('click', () => window.WK.ir(null, null)));
 document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => { W.tab = b.dataset.tab; aplicar(); }));
@@ -718,7 +738,7 @@ dash.draw('filtroCom', (el) => {
     nomes = d.data.filter((r) => r.supervisor === W.sup).sort((a, b) => (a.papel === 'Supervisor') - (b.papel === 'Supervisor') || b.abertos - a.abertos).map((r) => r.comercial);
   }
   const chip = (txt, nome) => E('button', { type: 'button', cls: 'wk-btn' + ((W.com || null) === nome ? ' on' : ''), text: txt,
-    click: () => window.WK.ir(W.sup, nome, W.tab === 'andamento' ? W.filtro : null, true) });
+    click: () => window.WK.ir(W.sup, nome, W.tab === 'andamento' ? W.filtro : null) });
   el.replaceChildren(E('span', { cls: 'wk-muted', text: 'Comercial:' }), chip('Time todo', null), ...nomes.map((n) => chip(n, n)));
 });
 
@@ -729,23 +749,26 @@ dash.draw('filtroChip', (el) => {
 
 dash.draw('timeConc', (tb) => {
   if (!W.sup) { tb.replaceChildren(); return; }
-  if (dash.data('viabilidade').status === 'error') { tb.replaceChildren(E('tr', {}, E('td', { colspan: 9, cls: 'wk-empty', text: 'Não foi possível carregar a fila de viabilidade.' }))); return; }
+  if (dash.data('viabilidade').status === 'error') { tb.replaceChildren(E('tr', {}, E('td', { colspan: 5, cls: 'wk-empty', text: 'Não foi possível carregar a fila de viabilidade.' }))); return; }
   const c = dash.data('concluidos');
   if (c.status !== 'ok') { tb.replaceChildren(); return; }
   const rows = W.sup === 'Sem time' ? c.data.filter((r) => !r.supervisor) : c.data.filter((r) => r.supervisor === W.sup && (!W.com || r.comercial === W.com));
-  if (!rows.length) { tb.replaceChildren(E('tr', {}, E('td', { colspan: 9, cls: 'wk-empty', text: 'Nenhuma simulação publicada ligada a este filtro.' }))); return; }
+  if (!rows.length) { tb.replaceChildren(E('tr', {}, E('td', { colspan: 5, cls: 'wk-empty', text: 'Nenhuma simulação publicada ligada a este filtro.' }))); return; }
   tb.replaceChildren(...rows.map((r) => {
     const v = r.veredito === 'Viável' ? 'ok' : r.veredito === 'Não Viável' ? 'bad' : '';
     const ls = url(r.link_simulacao), la = url(r.link_analise);
     const st = /^\d+$/.test(r.sourcing_task) ? r.sourcing_task : '';
     return E('tr', { 'data-key': r.simulacao },
-      E('td', {}, st ? E('a', { href: 'https://project.chinalinktrading.com/app/tasks/' + st, target: '_blank', rel: 'noopener', title: 'Abrir a Sourcing Task no CLP', text: r.cliente }) : r.cliente), E('td', { cls: 'res', text: r.produto }), E('td', { text: r.comercial || '—' }),
-      E('td', {}, E('span', { cls: 'wk-pill ' + v, text: r.veredito || '—' })),
-      E('td', {}, r.desfecho ? E('span', { cls: 'wk-pill ' + COR_DESFECHO[r.desfecho], text: r.desfecho }) : '—'),
-      E('td', { text: r.referencia || '—' }),
-      E('td', {}, la ? E('a', { href: la, target: '_blank', rel: 'noopener', text: r.data_analise || 'abrir' }) : (r.data_analise || '—')),
-      E('td', { cls: 'res', text: r.observacao || (r.desfecho ? 'A fila não trouxe ajuste sugerido.' : '') }),
-      E('td', {}, ls ? E('a', { href: ls, target: '_blank', rel: 'noopener', text: r.simulacao }) : r.simulacao));
+      E('td', {}, st ? E('a', { href: 'https://project.chinalinktrading.com/app/tasks/' + st, target: '_blank', rel: 'noopener', title: 'Abrir a Sourcing Task no CLP', text: r.cliente }) : r.cliente,
+        E('span', { cls: 'sub2', text: r.produto }),
+        E('span', { cls: 'sub2' }, 'Simulação ', ls ? E('a', { href: ls, target: '_blank', rel: 'noopener', text: r.simulacao }) : r.simulacao),
+        r.observacao || r.desfecho ? E('details', {}, E('summary', { text: 'Linha de recuperação' }), E('span', { cls: 'sub2', text: r.observacao || 'A fila não trouxe ajuste sugerido.' })) : null),
+      E('td', { text: r.comercial || '—' }),
+      E('td', {}, E('span', { cls: 'wk-pill ' + v, text: r.veredito || '—' }), r.desfecho ? E('span', { cls: 'sub2', text: r.desfecho }) : null),
+      E('td', { cls: 'wk-ae' }, r.entrega_100 == null ? '—' : [
+        E('span', {}, (r.referencia === 'Alvo do cliente' ? 'Alvo' : 'Mercado') + ' 100 → entrega ', E('b', { cls: r.entrega_100 > 100 ? 'no' : '', text: String(r.entrega_100) })),
+        E('span', { cls: 'sub2', text: r.entrega_100 === 100 ? 'igual à referência' : Math.abs(r.entrega_100 - 100) + '% ' + (r.entrega_100 > 100 ? 'acima' : 'abaixo') })]),
+      E('td', {}, la ? E('a', { href: la, target: '_blank', rel: 'noopener', text: r.data_analise || 'abrir' }) : (r.data_analise || '—')));
   }));
 });
 
