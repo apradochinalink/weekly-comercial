@@ -115,7 +115,8 @@
 #dash-root .wk-leg i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
 #dash-root .wk-bar{display:flex;height:22px;background:var(--cl-suave);overflow:hidden}
 #dash-root .wk-bar i{display:block;height:100%}
-#dash-root .sg-at{background:var(--cl-vermelho)}#dash-root .sg-ag{background:#F5A524}#dash-root .sg-ok{background:var(--cl-texto-2)}#dash-root .sg-vi{background:#0B8A4A}#dash-root .sg-nv{background:var(--cl-vermelho)}
+#dash-root .sg-at{background:var(--cl-vermelho)}#dash-root .sg-ag{background:#F5A524}#dash-root .sg-ok{background:var(--cl-texto-2)}#dash-root .sg-vi{background:#0B8A4A}#dash-root .sg-nv{background:var(--cl-vermelho)}#dash-root .sg-aj{background:#6CCB8F}#dash-root .sg-pa{background:#F5A524}#dash-root .sg-vs{background:#8EA8DE}
+#dash-root .wk-cam{font-size:15px;font-weight:600;margin:0}#dash-root .wk-cam b{font-weight:900;font-size:1.25rem}
 #dash-root .wk-lin{display:grid;grid-template-columns:minmax(9rem,13rem) minmax(8rem,1fr) auto;gap:8px 16px;align-items:center;padding:10px 14px;border:1px solid var(--cl-linha);background:var(--cl-bg);width:100%;font:inherit;font-family:var(--cl-corpo);color:inherit;text-align:left;min-height:44px;box-sizing:border-box}
 #dash-root button.wk-lin{cursor:pointer}
 #dash-root button.wk-lin:hover{border-color:var(--cl-vermelho)}
@@ -242,6 +243,7 @@
         <p class="wk-muted">Simulações da Projeção de Custos criadas desde 01/12. Os concluídos entram no time pelo número da Sourcing Task.</p>
       </div>
       <div class="wk-big" data-draw="filaResumo" data-source="fila_resumo"></div>
+      <div class="wk-col" data-draw="filaCaminho" data-source="concluidos"></div>
       <div class="wk-col" data-draw="filaTimes" data-source="resumo_times"></div>
     </div>
   </section>
@@ -254,7 +256,7 @@
 
     <div class="wk-cards" data-draw="pessoas" data-source="resumo_pessoas"></div>
 
-    <details class="wk-sec" open><summary>Visão do time</summary><div class="wk-body">
+    <details class="wk-sec" open><summary data-draw="visaoTitulo">Visão do time</summary><div class="wk-body">
       <div class="wk-kt" data-draw="timeResumo" data-source="resumo_times"></div>
       <div class="wk-cols">
         <div class="wk-col"><h3>Status dos projetos</h3><div class="wk-col" data-draw="timeEtapas" data-source="projetos"></div></div>
@@ -503,7 +505,7 @@ dash.calc('geral', {
 const W = window.WK = window.WK || { sup: null, com: null, tab: 'andamento', boot: false };
 W.det = W.det || new Set();
 const slug = (s) => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const DRAWS = ['crumb','timeTitulo','timeSub','pessoas','filtroCom','filtroChip','timeProj','timeConc','concResumo','timeResumo','timeEtapas','timeViab','timeResp','ataComercial','atasLista'];
+const DRAWS = ['visaoTitulo','filaCaminho','crumb','timeTitulo','timeSub','pessoas','filtroCom','filtroChip','timeProj','timeConc','concResumo','timeResumo','timeEtapas','timeViab','timeResp','ataComercial','atasLista'];
 
 function aplicar() {
   document.querySelectorAll('#inicio').forEach((s) => { s.hidden = !!W.sup; });
@@ -664,6 +666,7 @@ dash.draw('timeTitulo', (el) => {
   if (!W.sup) { pend(el); return; }
   el.textContent = W.sup === 'Sem time' ? 'Projetos sem time definido' : (W.com ? W.com : 'Time ' + W.sup);
 });
+dash.draw('visaoTitulo', (el) => { el.textContent = W.com ? 'Visão do comercial: ' + W.com : 'Visão do time'; });
 dash.draw('timeSub', (el) => {
   if (!W.sup) { pend(el); return; }
   const t = dash.data('times');
@@ -886,15 +889,35 @@ dash.draw('rankPend', (el) => {
   el.replaceChildren(...rows.map(([nome, o]) => E('div', { cls: 'wk-hb' }, E('span', { text: nome }), E('div', { cls: 'trk' }, E('i', { cls: 'sg-ag', style: 'width:' + (o.n / max * 100) + '%' })), E('b', { text: String(o.n) }))));
 });
 
+/* Situação de cada simulação publicada: viável hoje ou o que a linha de recuperação permite. */
+const CAMINHOS = [['sg-vi', 'Viável', 'viáveis hoje'], ['sg-aj', 'Fecha com ajuste', 'fecham com ajuste'], ['sg-pa', 'Fecha em parte', 'fecham em parte'], ['sg-vs', 'Volta ao Sourcing', 'voltam ao Sourcing'], ['sg-nv', 'Ação comercial', 'ação comercial']];
+const contar = (rs) => CAMINHOS.map(([c, k, t]) => [c, rs.filter((r) => (k === 'Viável' ? r.veredito === 'Viável' : r.desfecho === k)).length, t]);
+const soma = (segs) => segs.reduce((t, x) => t + x[1], 0);
+const legCaminhos = () => E('div', { cls: 'wk-leg' }, ...CAMINHOS.map(([c, k]) => E('span', {}, E('i', { cls: c }), k)));
+const linhaCaminho = (nome, segs, max) => E('div', { cls: 'wk-hb', style: 'grid-template-columns:minmax(7rem,10rem) 1fr minmax(6rem,auto)' }, E('span', { text: nome }),
+  barra(segs, soma(segs), soma(segs) / max * 100), E('b', { title: 'viáveis hoje + com ajuste, de ' + soma(segs), text: segs[0][1] + ' + ' + segs[1][1] + ' de ' + soma(segs) }));
+
+dash.draw('filaCaminho', (el) => {
+  const c = dash.data('concluidos');
+  if (c.status !== 'ok') { el.replaceChildren(); return; }
+  const segs = contar(c.data), total = soma(segs);
+  if (!total) { el.replaceChildren(); return; }
+  const [vi, aj, pa, vs, ac] = segs.map((x) => x[1]), pct = (n) => Math.round(n / total * 100) + '%';
+  const nv = c.data.filter((r) => r.veredito === 'Não Viável'), comLinha = nv.filter((r) => r.observacao).length;
+  el.replaceChildren(
+    E('h3', { text: 'Não viável não é o fim: caminho para fechar' }),
+    E('p', { cls: 'wk-cam' }, E('b', { text: String(vi) }), ' viáveis hoje (' + pct(vi) + ')  →  ', E('b', { text: String(vi + aj) }), ' com os ajustes (' + pct(vi + aj) + ')  →  ', E('b', { text: String(vi + aj + pa) }), ' contando as que fecham em parte (' + pct(vi + aj + pa) + ')'),
+    barra(segs, total, 100), legCaminhos(),
+    E('p', { cls: 'wk-muted', text: 'Das ' + nv.length + ' não viáveis, ' + comLinha + ' têm linha de recuperação publicada: ' + aj + ' fecham com ajuste, ' + pa + ' fecham em parte, ' + vs + ' voltam ao Sourcing e ' + (comLinha - aj - pa - vs) + ' ficam com ação comercial. As outras ' + (nv.length - comLinha) + ' não têm linha. Ajustes dependem de confirmação do cliente ou da fábrica.' }));
+});
+
 dash.draw('filaTimes', (el) => {
   tirarSkel(el);
-  const d = dash.data('resumo_times');
-  if (d.status !== 'ok') { el.replaceChildren(); return; }
-  const rows = d.data.filter((r) => r.viaveis + r.nao_viaveis > 0), max = Math.max(1, ...rows.map((r) => r.viaveis + r.nao_viaveis));
-  el.replaceChildren(E('div', { cls: 'wk-leg' }, E('span', {}, E('i', { cls: 'sg-vi' }), 'Viável'), E('span', {}, E('i', { cls: 'sg-nv' }), 'Não viável')),
-    ...rows.map((r) => E('div', { cls: 'wk-lin' }, E('span', { cls: 'nm', text: nomeTime(r.supervisor) }),
-      barra([['sg-vi', r.viaveis, 'viáveis'], ['sg-nv', r.nao_viaveis, 'não viáveis']], r.viaveis + r.nao_viaveis, (r.viaveis + r.nao_viaveis) / max * 100),
-      E('span', { cls: 'nu' }, E('span', {}, E('b', { text: String(r.viaveis) }), 'viáveis'), E('span', { cls: 'r' }, E('b', { text: String(r.nao_viaveis) }), 'não viáveis')))));
+  const c = dash.data('concluidos'), d = dash.data('resumo_times');
+  if (c.status !== 'ok' || d.status !== 'ok') { el.replaceChildren(); return; }
+  const rows = d.data.map((r) => [r.supervisor, contar(c.data.filter((x) => x.supervisor === r.supervisor))]).filter(([, g]) => soma(g));
+  const max = Math.max(1, ...rows.map(([, g]) => soma(g)));
+  el.replaceChildren(E('h3', { text: 'Por time (viáveis hoje + com ajuste, de publicadas)' }), ...rows.map(([s, g]) => linhaCaminho(nomeTime(s), g, max)));
 });
 
 /* ---------- página do time: resumo, gráficos e responder agora ---------- */
@@ -915,14 +938,12 @@ dash.draw('timeResumo', (el) => {
 dash.draw('timeEtapas', (el) => { tirarSkel(el); const ps = escopo(); if (!ps) { el.replaceChildren(); return; } etapasHorizontal(el, ps); });
 dash.draw('timeViab', (el) => {
   tirarSkel(el);
-  const d = dash.data('resumo_pessoas');
-  if (d.status !== 'ok' || !W.sup) { el.replaceChildren(); return; }
-  let rows = d.data.filter((r) => r.supervisor === W.sup && (!W.com || r.comercial === W.com) && r.viaveis + r.nao_viaveis > 0);
+  const c = dash.data('concluidos'), d = dash.data('resumo_pessoas');
+  if (c.status !== 'ok' || d.status !== 'ok' || !W.sup) { el.replaceChildren(); return; }
+  const rows = d.data.filter((r) => r.supervisor === W.sup && (!W.com || r.comercial === W.com)).map((r) => [r.comercial, contar(c.data.filter((x) => x.comercial === r.comercial))]).filter(([, g]) => soma(g));
   if (!rows.length) { el.replaceChildren(E('p', { cls: 'wk-empty', text: W.sup === 'Sem time' ? 'Concluídos sem comercial aparecem na visão geral.' : 'Nenhum concluído na fila de viabilidade.' })); return; }
-  const max = Math.max(1, ...rows.map((r) => r.viaveis + r.nao_viaveis));
-  el.replaceChildren(E('div', { cls: 'wk-leg' }, E('span', {}, E('i', { cls: 'sg-vi' }), 'Viável'), E('span', {}, E('i', { cls: 'sg-nv' }), 'Não viável')),
-    ...rows.map((r) => E('div', { cls: 'wk-hb', style: 'grid-template-columns:minmax(7rem,10rem) 1fr 4.5rem' }, E('span', { text: r.comercial }),
-      barra([['sg-vi', r.viaveis, 'viáveis'], ['sg-nv', r.nao_viaveis, 'não viáveis']], r.viaveis + r.nao_viaveis, (r.viaveis + r.nao_viaveis) / max * 100), E('b', { text: r.viaveis + ' / ' + r.nao_viaveis }))));
+  const max = Math.max(1, ...rows.map(([, g]) => soma(g)));
+  el.replaceChildren(legCaminhos(), E('p', { cls: 'wk-muted', text: 'Número: viáveis hoje + com ajuste, de publicadas.' }), ...rows.map(([n, g]) => linhaCaminho(n, g, max)));
 });
 dash.draw('timeResp', (tb) => {
   if (!W.sup) { tb.replaceChildren(); return; }
