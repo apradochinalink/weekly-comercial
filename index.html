@@ -927,7 +927,8 @@ function comparado(r) {
   if (r.entrega_100 == null) return '—';
   const ref = r.referencia === 'Alvo do cliente' ? 'alvo' : 'mercado', m = 100 - r.entrega_100;
   return E('span', { cls: 'wk-ae', title: m === 0 ? 'Igual ao ' + ref : Math.abs(m) + '% ' + (m > 0 ? 'abaixo' : 'acima') + ' do ' + ref },
-    E('b', { cls: m < 0 ? 'no' : 'sim', text: (m > 0 ? '+' : m < 0 ? '−' : '') + Math.abs(m) + '%' }), ' ' + ref);
+    E('b', { cls: m < 0 ? 'no' : 'sim', text: (m > 0 ? '+' : m < 0 ? '−' : '') + Math.abs(m) + '%' }), ' ' + ref,
+    m < 0 && r.veredito === 'Viável' ? E('span', { cls: 'wk-pill warn', style: 'margin-left:6px', title: 'A fila diz Viável, mas o custo está acima do ' + ref + '. Conferir antes de apresentar.', text: 'conferir' }) : null);
 }
 const listaSim = (el, chave, titulo, rs) => abrirLista(el, chave, titulo, ['Cliente e produto', 'Comercial', 'Situação', 'Margem'],
   rs.map((r) => [E('span', {}, /^\d+$/.test(r.sourcing_task) ? lk('https://project.chinalinktrading.com/app/tasks/' + r.sourcing_task, r.cliente) : lk(r.link_simulacao, r.cliente), E('br'), r.produto || ''),
